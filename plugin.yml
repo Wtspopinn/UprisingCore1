@@ -1,0 +1,260 @@
+name: UprisingCore
+main: com.uprisingmc.core.UprisingCore
+version: '${project.version}'
+api-version: '1.20'
+description: Christmas-Themed SMP Core Plugin
+authors: [ UprisingMC ]
+website: https://github.com/UprisingMC/UprisingCore
+depend: [ Vault ]
+softdepend: [ LuckPerms, PlaceholderAPI ]
+load: STARTUP
+
+commands:
+  uprisingcore:
+    description: Main UprisingCore command
+    usage: /uprisingcore <subcommand>
+    aliases: [ uc, uprising ]
+    permission: uprisingcore.use
+
+  shop:
+    description: Open the item shop
+    usage: /shop [category]
+    permission: uprisingcore.shop
+
+  kits:
+    description: Open the kits GUI
+    usage: /kits [editor]
+    permission: uprisingcore.kits
+
+  kit:
+    description: Claim a kit by name
+    usage: /kit <name>
+    permission: uprisingcore.kits
+
+  coins:
+    description: Manage your coin balance
+    usage: /coins [balance|give|remove|set|top] [player] [amount]
+    permission: uprisingcore.coins
+
+  ban:
+    description: Permanently ban a player
+    usage: /ban <player> <reason>
+    permission: uprisingcore.ban
+
+  tempban:
+    description: Temporarily ban a player
+    usage: /tempban <player> <duration> <reason>
+    permission: uprisingcore.tempban
+
+  unban:
+    description: Unban a player
+    usage: /unban <player>
+    permission: uprisingcore.unban
+
+  kick:
+    description: Kick a player from the server
+    usage: /kick <player> [reason]
+    permission: uprisingcore.kick
+
+  ss:
+    description: Start a screen share session
+    usage: /ss <player>
+    permission: uprisingcore.screenshare
+
+  ssgui:
+    description: Open the screen share management GUI
+    usage: /ssgui
+    permission: uprisingcore.screenshare
+
+  freeze:
+    description: Freeze or unfreeze a player
+    usage: /freeze <player>
+    permission: uprisingcore.freeze
+
+  vanish:
+    description: Toggle vanish mode
+    usage: /vanish [player]
+    permission: uprisingcore.vanish
+
+  staffchat:
+    description: Send a message to staff chat
+    usage: /staffchat <message>
+    aliases: [ sc ]
+    permission: uprisingcore.staffchat
+
+permissions:
+  # --- User permissions ---
+  uprisingcore.use:
+    description: Access to basic /uprisingcore commands
+    default: true
+  uprisingcore.shop:
+    description: Access to the shop
+    default: true
+  uprisingcore.kits:
+    description: Access to the kits GUI
+    default: true
+  uprisingcore.coins:
+    description: View own coin balance
+    default: true
+
+  # --- Economy permissions ---
+  uprisingcore.coins.balance:
+    description: Check another player's balance
+    default: op
+  uprisingcore.coins.give:
+    description: Give coins to a player
+    default: op
+  uprisingcore.coins.remove:
+    description: Remove coins from a player
+    default: op
+  uprisingcore.coins.set:
+    description: Set a player's coin balance
+    default: op
+
+  # --- Punishment permissions ---
+  uprisingcore.ban:
+    description: Permanently ban a player
+    default: op
+  uprisingcore.tempban:
+    description: Temporarily ban a player
+    default: op
+  uprisingcore.unban:
+    description: Unban a player
+    default: op
+  uprisingcore.kick:
+    description: Kick a player
+    default: op
+  uprisingcore.punishment.view:
+    description: View punishment records
+    default: op
+  uprisingcore.punishment.edit:
+    description: Edit existing punishments
+    default: op
+
+  # --- Screen share permissions ---
+  uprisingcore.screenshare:
+    description: Start and manage screen shares
+    default: op
+  uprisingcore.screenshare.setup:
+    description: Set up the SS chamber
+    default: op
+
+  # --- Kit permissions ---
+  uprisingcore.kits.editor:
+    description: Access the kit editor
+    default: op
+  uprisingcore.kits.admin:
+    description: Kit administration
+    default: op
+  uprisingcore.kits.bypass.cooldown:
+    description: Bypass kit cooldowns
+    default: op
+  uprisingcore.kits.bypass.cost:
+    description: Claim kits for free
+    default: op
+
+  # --- Shop permissions ---
+  uprisingcore.shop.admin:
+    description: Shop administration
+    default: op
+  uprisingcore.shop.villager.create:
+    description: Create villager shop NPCs
+    default: op
+  uprisingcore.shop.villager.remove:
+    description: Remove villager shop NPCs
+    default: op
+
+  # --- Event permissions ---
+  uprisingcore.events.start:
+    description: Start events manually
+    default: op
+  uprisingcore.events.stop:
+    description: Stop current event
+    default: op
+  uprisingcore.events.create:
+    description: Create new events
+    default: op
+  uprisingcore.events.delete:
+    description: Delete events
+    default: op
+  uprisingcore.events.edit:
+    description: Edit event settings
+    default: op
+
+  # --- Staff permissions ---
+  uprisingcore.freeze:
+    description: Freeze and unfreeze players
+    default: op
+  uprisingcore.vanish:
+    description: Toggle vanish mode
+    default: op
+  uprisingcore.vanish.see:
+    description: See vanished staff members
+    default: op
+  uprisingcore.staffchat:
+    description: Access to staff chat
+    default: op
+  uprisingcore.staff.invsee:
+    description: Inspect player inventories
+    default: op
+  uprisingcore.staff.echest:
+    description: Inspect player ender chests
+    default: op
+
+  # --- Admin permissions ---
+  uprisingcore.admin:
+    description: Full administrative access
+    default: op
+  uprisingcore.reload:
+    description: Reload plugin configuration
+    default: op
+  uprisingcore.bypass.pvp:
+    description: Bypass PvP restrictions
+    default: op
+  uprisingcore.bypass.combat:
+    description: Bypass combat tag
+    default: op
+
+  # --- Wildcard ---
+  uprisingcore.*:
+    description: All UprisingCore permissions
+    default: op
+    children:
+      uprisingcore.use: true
+      uprisingcore.shop: true
+      uprisingcore.kits: true
+      uprisingcore.coins: true
+      uprisingcore.coins.balance: true
+      uprisingcore.coins.give: true
+      uprisingcore.coins.remove: true
+      uprisingcore.coins.set: true
+      uprisingcore.ban: true
+      uprisingcore.tempban: true
+      uprisingcore.unban: true
+      uprisingcore.kick: true
+      uprisingcore.punishment.view: true
+      uprisingcore.punishment.edit: true
+      uprisingcore.screenshare: true
+      uprisingcore.screenshare.setup: true
+      uprisingcore.kits.editor: true
+      uprisingcore.kits.admin: true
+      uprisingcore.kits.bypass.cooldown: true
+      uprisingcore.kits.bypass.cost: true
+      uprisingcore.shop.admin: true
+      uprisingcore.shop.villager.create: true
+      uprisingcore.shop.villager.remove: true
+      uprisingcore.events.start: true
+      uprisingcore.events.stop: true
+      uprisingcore.events.create: true
+      uprisingcore.events.delete: true
+      uprisingcore.events.edit: true
+      uprisingcore.freeze: true
+      uprisingcore.vanish: true
+      uprisingcore.vanish.see: true
+      uprisingcore.staffchat: true
+      uprisingcore.staff.invsee: true
+      uprisingcore.staff.echest: true
+      uprisingcore.admin: true
+      uprisingcore.reload: true
+      uprisingcore.bypass.pvp: true
+      uprisingcore.bypass.combat: true

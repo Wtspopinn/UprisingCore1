@@ -1,0 +1,139 @@
+# UprisingCore - Messages Configuration
+# -------------------------------------------------
+# All messages support MiniMessage formatting.
+# Placeholders are surrounded by {curly braces}.
+# -------------------------------------------------
+
+# Prefix shown before most messages
+prefix: "<dark_gray>[<red>UprisingCore<dark_gray>] <reset>"
+
+# --- General ---
+no-permission: "<red>You don't have permission to do that."
+player-not-found: "<red>Player '<white>{player}<red>' not found."
+player-offline: "<red>That player is offline."
+invalid-number: "<red>Invalid number: <white>{value}"
+reload:
+  success: "<green>✓ UprisingCore configuration reloaded successfully!"
+
+# --- Join / Quit ---
+join:
+  message: "<dark_gray>[<green>+<dark_gray>] <white>{player} <gray>joined the server."
+quit:
+  message: "<dark_gray>[<red>-<dark_gray>] <white>{player} <gray>left the server."
+
+# --- Death ---
+death:
+  default:   "<gray>{player} <dark_gray>died."
+  killed-by: "<red>⚔ <white>{player} <gray>was slain by <red>{killer}<gray>."
+
+# --- Economy / Coins ---
+coins:
+  balance-self:   "<gold>💰 Your balance: <yellow>{balance}"
+  balance-other:  "<gold>💰 <white>{player}'s <gold>balance: <yellow>{balance}"
+  give-success:   "<green>✓ Gave <yellow>{amount} <green>to <white>{player}<green>."
+  remove-success: "<yellow>✓ Removed <yellow>{amount} <yellow>from <white>{player}<yellow>."
+  set-success:    "<green>✓ Set <white>{player}'s <green>balance to <yellow>{amount}<green>."
+  received:       "<gold>🎁 You received <yellow>{amount} <gold>from <white>{sender}<gold>."
+  insufficient:   "<red>Player <white>{player} <red>does not have enough coins."
+
+# --- Ban System ---
+ban:
+  success:   "<green>✓ <white>{player} <green>has been permanently banned. Reason: <white>{reason}"
+  broadcast: "<dark_red>🔨 <white>{player} <dark_red>has been banned by <red>{staff}<dark_red>. <gray>Reason: <white>{reason} <gray>| Duration: <white>{duration}"
+  kick-message: |
+    <dark_red><bold>You have been BANNED!
+    <red>Reason: <white>{reason}
+    <red>Banned by: <white>{staff}
+    <red>Expires: <white>{expires}
+    <gray>Appeal at: <aqua>discord.gg/uprising
+  kick-message-permanent: |
+    <dark_red><bold>You have been PERMANENTLY BANNED!
+    <red>Reason: <white>{reason}
+    <red>Banned by: <white>{staff}
+    <gray>Appeal at: <aqua>discord.gg/uprising
+  cannot-ban-staff: "<red>You cannot ban a staff member."
+
+tempban:
+  success: "<green>✓ <white>{player} <green>has been banned for <yellow>{duration}<green>. Reason: <white>{reason}"
+
+unban:
+  success: "<green>✓ <white>{player} <green>has been unbanned."
+  not-banned: "<red><white>{player} <red>is not currently banned."
+  broadcast: "<green>✓ <white>{player} <green>has been unbanned by <white>{staff}<green>."
+
+kick:
+  kick-message: |
+    <red><bold>You have been kicked!
+    <red>Reason: <white>{reason}
+    <gray>Kicked by: <white>{staff}
+  success: "<green>✓ Kicked <white>{player}<green>. Reason: <white>{reason}"
+  broadcast: "<yellow>🦶 <white>{player} <yellow>was kicked by <white>{staff}<yellow>. Reason: <white>{reason}"
+
+# --- Screen Share ---
+ss:
+  suspect-notify: |
+    <dark_red><bold>⚠ SCREEN SHARE REQUEST ⚠
+    <red>You are being screen-shared by <white>{staff}<red>.
+    <gray>Please share your screen immediately.
+    <gray>Disconnecting will result in a ban.
+  suspect-action-bar: "<red>⚠ SCREEN SHARE ACTIVE - Do not disconnect!"
+  staff-notify: "<gold>🔍 <white>{staff} <gold>has started a screen share on <red>{player}<gold>."
+  already-screensharing: "<red>{player} is already in a screen share."
+  no-chamber: "<red>The SS chamber has not been configured. Use /uc screenshare setup."
+  chamber-set: "<green>✓ SS chamber set to <white>{location}<green>."
+  ended-suspect: "<green>✓ Your screen share has ended. You have been returned to your location."
+  ended-staff:   "<green>✓ Screen share for <white>{player} <green>has ended."
+  staff-ended:   "<yellow>🔍 <white>{staff} <yellow>ended the screen share for <white>{player}<yellow>."
+  punished: "<dark_red>🔨 <white>{player} <dark_red>was punished for failing their screen share."
+  disconnect-punished: "<dark_red>⚠ <white>{player} <dark_red>disconnected during a screen share and has been auto-banned."
+
+# --- Kits ---
+kits:
+  claimed: "<green>✓ You claimed the <white>{kit} <green>kit!"
+  not-found: "<red>Kit '<white>{kit}<red>' not found."
+  disabled: "<red>That kit is currently disabled."
+  on-cooldown: "<red>⏱ That kit is on cooldown for another <yellow>{time}<red>."
+  cannot-afford: "<red>💰 You cannot afford that kit."
+  no-permission: "<red>You don't have permission to claim that kit."
+  inventory-full: "<red>Your inventory is full! Clear some space first."
+
+# --- Shop ---
+shop:
+  cannot-afford: "<red>💰 You don't have enough coins for that."
+  purchased: "<green>✓ Purchased <white>{amount}x {item} <green>for <gold>{price}<green>."
+
+# --- Freeze ---
+freeze:
+  frozen-notify: "<red>❄ You have been frozen by a staff member."
+  unfrozen-notify: "<green>✅ You have been unfrozen."
+  frozen-staff: "<green>✓ <white>{player} <green>has been frozen."
+  unfrozen-staff: "<yellow>✓ <white>{player} <yellow>has been unfrozen."
+  frozen-action-bar: "<red>❄ YOU ARE FROZEN ❄"
+  command-blocked: "<red>You cannot use commands while frozen."
+
+# --- Vanish ---
+vanish:
+  vanished: "<gray>⚡ You are now <dark_gray>VANISHED<gray>. Other players cannot see you."
+  appeared: "<green>⚡ You are now <green>VISIBLE<green>."
+
+# --- Staff Chat ---
+staffchat:
+  format: "<dark_gray>[<red>STAFF<dark_gray>] <white>{sender}<dark_gray>: <gray>{message}"
+  enabled: "<green>Staff chat <bold>ENABLED<reset><green>. Your messages will go to staff only."
+  disabled: "<yellow>Staff chat <bold>DISABLED<reset><yellow>. Returning to public chat."
+
+# --- Combat ---
+combat:
+  tagged: "<red>⚔ You are now combat-tagged for <white>{seconds} <red>seconds! Do not log out!"
+  untagged: "<green>✓ You are no longer combat-tagged."
+  logout-broadcast: "<dark_red>⚠ <white>{player} <dark_red>combat-logged!"
+
+# --- Events ---
+events:
+  upcoming-1min: "<gold>🎄 An event will start in <yellow>1 minute<gold>! Get ready!"
+  upcoming-30s: "<gold>🎄 An event will start in <yellow>30 seconds<gold>!"
+  upcoming-10s: "<gold>🎄 An event will start in <red>10 seconds<gold>!"
+
+# --- Broadcast ---
+broadcast:
+  format: "<gold><bold>[ANNOUNCEMENT] <reset><white>{message}"

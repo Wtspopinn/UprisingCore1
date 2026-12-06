@@ -1,0 +1,305 @@
+# UprisingCore - Shop Configuration
+# -------------------------------------------------
+# Categories contain items for sale.
+# Each item has: material, amount, price, name (MiniMessage), lore, enchantments, enabled
+
+categories:
+
+  weapons:
+    name: "<red>⚔ Weapons"
+    icon: DIAMOND_SWORD
+    items:
+      wooden_sword:
+        material: WOODEN_SWORD
+        amount: 1
+        price: 20
+        name: "<gray>Wooden Sword"
+        lore:
+          - "<gray>A basic sword."
+        enabled: true
+
+      stone_sword:
+        material: STONE_SWORD
+        amount: 1
+        price: 50
+        name: "<gray>Stone Sword"
+        lore:
+          - "<gray>A starter weapon."
+        enabled: true
+
+      iron_sword:
+        material: IRON_SWORD
+        amount: 1
+        price: 150
+        name: "<white>Iron Sword"
+        lore:
+          - "<gray>Reliable iron."
+        enabled: true
+
+      diamond_sword:
+        material: DIAMOND_SWORD
+        amount: 1
+        price: 500
+        name: "<aqua>Diamond Sword"
+        lore:
+          - "<gray>Premium blade."
+        enabled: true
+
+      sharp_sword:
+        material: DIAMOND_SWORD
+        amount: 1
+        price: 900
+        name: "<aqua>Sharp Diamond Sword"
+        lore:
+          - "<gray>Pre-enchanted combat sword."
+        enchantments:
+          sharpness: 3
+          unbreaking: 2
+        enabled: true
+
+      bow:
+        material: BOW
+        amount: 1
+        price: 120
+        name: "<yellow>Bow"
+        lore:
+          - "<gray>Shoot from afar."
+        enabled: true
+
+      power_bow:
+        material: BOW
+        amount: 1
+        price: 350
+        name: "<yellow>Power Bow"
+        lore:
+          - "<gray>Enhanced ranged weapon."
+        enchantments:
+          power: 3
+          unbreaking: 2
+        enabled: true
+
+      arrow_stack:
+        material: ARROW
+        amount: 64
+        price: 30
+        name: "<gray>Arrows x64"
+        lore: []
+        enabled: true
+
+  armor:
+    name: "<blue>🛡 Armor"
+    icon: DIAMOND_CHESTPLATE
+    items:
+      leather_set:
+        material: LEATHER_CHESTPLATE
+        amount: 1
+        price: 40
+        name: "<brown>Leather Chestplate"
+        lore:
+          - "<gray>Basic protection."
+        enabled: true
+
+      iron_helmet:
+        material: IRON_HELMET
+        amount: 1
+        price: 100
+        name: "<white>Iron Helmet"
+        lore: []
+        enabled: true
+
+      iron_chestplate:
+        material: IRON_CHESTPLATE
+        amount: 1
+        price: 150
+        name: "<white>Iron Chestplate"
+        lore: []
+        enabled: true
+
+      iron_leggings:
+        material: IRON_LEGGINGS
+        amount: 1
+        price: 130
+        name: "<white>Iron Leggings"
+        lore: []
+        enabled: true
+
+      iron_boots:
+        material: IRON_BOOTS
+        amount: 1
+        price: 100
+        name: "<white>Iron Boots"
+        lore: []
+        enabled: true
+
+      diamond_helmet:
+        material: DIAMOND_HELMET
+        amount: 1
+        price: 450
+        name: "<aqua>Diamond Helmet"
+        lore: []
+        enabled: true
+
+      diamond_chestplate:
+        material: DIAMOND_CHESTPLATE
+        amount: 1
+        price: 750
+        name: "<aqua>Diamond Chestplate"
+        lore: []
+        enabled: true
+
+      diamond_leggings:
+        material: DIAMOND_LEGGINGS
+        amount: 1
+        price: 600
+        name: "<aqua>Diamond Leggings"
+        lore: []
+        enabled: true
+
+      diamond_boots:
+        material: DIAMOND_BOOTS
+        amount: 1
+        price: 450
+        name: "<aqua>Diamond Boots"
+        lore: []
+        enabled: true
+
+  tools:
+    name: "<gray>🔧 Tools"
+    icon: DIAMOND_PICKAXE
+    items:
+      iron_pickaxe:
+        material: IRON_PICKAXE
+        amount: 1
+        price: 100
+        name: "<white>Iron Pickaxe"
+        lore: []
+        enabled: true
+
+      diamond_pickaxe:
+        material: DIAMOND_PICKAXE
+        amount: 1
+        price: 400
+        name: "<aqua>Diamond Pickaxe"
+        lore: []
+        enabled: true
+
+      eff_pickaxe:
+        material: DIAMOND_PICKAXE
+        amount: 1
+        price: 700
+        name: "<aqua>Efficient Pickaxe"
+        lore:
+          - "<gray>Mine faster!"
+        enchantments:
+          efficiency: 4
+          unbreaking: 3
+        enabled: true
+
+      iron_shovel:
+        material: IRON_SHOVEL
+        amount: 1
+        price: 60
+        name: "<white>Iron Shovel"
+        lore: []
+        enabled: true
+
+  food:
+    name: "<green>🍖 Food"
+    icon: COOKED_BEEF
+    items:
+      bread:
+        material: BREAD
+        amount: 16
+        price: 15
+        name: "<yellow>Bread x16"
+        lore: []
+        enabled: true
+
+      steak:
+        material: COOKED_BEEF
+        amount: 16
+        price: 50
+        name: "<yellow>Steak x16"
+        lore:
+          - "<gray>Keeps you fed."
+        enabled: true
+
+      golden_apple:
+        material: GOLDEN_APPLE
+        amount: 1
+        price: 100
+        name: "<gold>Golden Apple"
+        lore:
+          - "<gray>Heal in battle!"
+        enabled: true
+
+      golden_apple_stack:
+        material: GOLDEN_APPLE
+        amount: 8
+        price: 750
+        name: "<gold>Golden Apples x8"
+        lore:
+          - "<gray>Bulk healing!"
+        enabled: true
+
+  potions:
+    name: "<dark_purple>⚗ Potions"
+    icon: SPLASH_POTION
+    items:
+      healing_potion:
+        material: SPLASH_POTION
+        amount: 1
+        price: 80
+        name: "<red>Splash Potion of Healing"
+        lore:
+          - "<gray>Instant heal in combat."
+        enabled: true
+
+      strength_potion:
+        material: SPLASH_POTION
+        amount: 1
+        price: 120
+        name: "<dark_red>Splash Potion of Strength"
+        lore:
+          - "<gray>Deal more damage!"
+        enabled: true
+
+      speed_potion:
+        material: SPLASH_POTION
+        amount: 1
+        price: 100
+        name: "<yellow>Splash Potion of Speed"
+        lore:
+          - "<gray>Move faster in battle."
+        enabled: true
+
+  special:
+    name: "<gold>⭐ Special"
+    icon: NETHER_STAR
+    items:
+      tnt:
+        material: TNT
+        amount: 4
+        price: 200
+        name: "<red>TNT x4"
+        lore:
+          - "<gray>Boom!"
+        enabled: true
+
+      ender_pearl:
+        material: ENDER_PEARL
+        amount: 4
+        price: 150
+        name: "<dark_purple>Ender Pearl x4"
+        lore:
+          - "<gray>Teleport tactically."
+        enabled: true
+
+      firework:
+        material: FIREWORK_ROCKET
+        amount: 8
+        price: 50
+        name: "<light_purple>Firework x8"
+        lore:
+          - "<gray>Celebratory rockets!"
+        enabled: true

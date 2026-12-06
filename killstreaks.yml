@@ -1,0 +1,63 @@
+# UprisingCore - Killstreak Configuration
+# -------------------------------------------------
+
+# Base coins per kill (also configured in economy.yml, this takes priority here)
+coin-per-kill: 5
+
+# Minimum number of kills a streak must reach before announcing it ended
+announce-end-streak-threshold: 5
+
+# Message sent on the ended-streak broadcast
+ended-streak-broadcast: "<red>💀 <white>{killer} <red>ended <white>{victim}'s <red>{streak} killstreak!"
+
+# Message sent after each kill (use {coins} and {streak})
+per-kill-message: "<green>+<gold>{coins} Coins <gray>| Killstreak: <red>{streak}"
+
+# Anti-abuse rules (prevent kill farming)
+anti-abuse:
+  enabled: true
+  # If the same victim is killed again within this window (seconds), the kill does NOT count
+  window-seconds: 60
+  message: "<red>Kill not counted — stop farming the same player."
+
+# Killstreak milestones
+# Each entry must have:
+#   kills:       (int)    exact streak count to trigger at
+#   broadcast:   (string) message sent to all players
+#   personal:    (string) message sent only to the player
+#   coin-bonus:  (double) extra coins awarded at this milestone
+#   title:       (string) optional title shown to the player
+#   subtitle:    (string) optional subtitle
+#   sound:       (string) Bukkit sound name played to the player
+milestones:
+  - kills: 5
+    broadcast: "<gold>⚔ <white>{player} <gold>is on a <red>5 <gold>killstreak!"
+    personal: "<gold>⚔ You are on a <red>5 <gold>killstreak! Keep it up!"
+    coin-bonus: 10
+    title: "<red><bold>5 KILLSTREAK"
+    subtitle: "<gold>+10 Bonus Coins!"
+    sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+
+  - kills: 10
+    broadcast: "<gold>⚔ <white>{player} <gold>is <red><bold>DOMINATING <gold>with a <red>10 <gold>killstreak!"
+    personal: "<gold>⚔ You are <red><bold>DOMINATING <gold>at 10 kills!"
+    coin-bonus: 25
+    title: "<red><bold>10 KILLSTREAK"
+    subtitle: "<gold>DOMINATING! +25 Bonus Coins!"
+    sound: "ENTITY_WITHER_HURT"
+
+  - kills: 15
+    broadcast: "<dark_red>⚔ <white>{player} <dark_red>is <red><bold>UNSTOPPABLE <dark_red>with a <red>15 <dark_red>killstreak!"
+    personal: "<dark_red>⚔ You are <red><bold>UNSTOPPABLE! <dark_red>15 kills!"
+    coin-bonus: 50
+    title: "<dark_red><bold>15 KILLSTREAK"
+    subtitle: "<red>UNSTOPPABLE! +50 Bonus Coins!"
+    sound: "ENTITY_ENDER_DRAGON_GROWL"
+
+  - kills: 20
+    broadcast: "<gold>🏆 <white>{player} <gold>has reached a <red><bold>20 KILLSTREAK<gold>! They are <red>GOD-LIKE<gold>!"
+    personal: "<gold>🏆 You have reached a <red><bold>20 KILLSTREAK! <gold>You are GOD-LIKE!"
+    coin-bonus: 100
+    title: "<gold><bold>20 KILLSTREAK"
+    subtitle: "<red>GOD-LIKE! +100 Bonus Coins!"
+    sound: "UI_TOAST_CHALLENGE_COMPLETE"
