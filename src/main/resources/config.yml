@@ -1,0 +1,61 @@
+# UprisingCore - Main Configuration
+# -------------------------------------------------
+# Colour codes use MiniMessage format: <red>, <gold>, <green>, etc.
+# See: https://docs.advntr.dev/minimessage/format.html
+
+# --- General ---
+debug: false
+# Server prefix shown in plugin-related server logs
+log-prefix: "[UprisingCore]"
+
+# --- Module Toggles ---
+# Set any module to false to completely disable it.
+modules:
+  economy:    true
+  shop:       true
+  kits:       true
+  events:     true
+  killstreak: true
+  screenshare: true
+  punishments: true
+  combat:     true
+  vanish:     true
+  staffchat:  true
+
+# --- Spawn ---
+# Spawn location (used for teleporting players if needed)
+spawn:
+  world: world
+  x: 0.5
+  y: 64.0
+  z: 0.5
+  yaw: 0
+  pitch: 0
+
+# --- PvP ---
+pvp:
+  enabled: true
+  # World names where PvP is allowed (* for all worlds)
+  worlds:
+    - world
+  # Protected area around spawn (radius in blocks)
+  spawn-protection-radius: 20
+
+# --- Combat ---
+combat:
+  # How long (seconds) a player stays combat-tagged after taking/dealing damage
+  tag-duration: 15
+  # Kill the player if they disconnect during combat
+  punish-logout: true
+
+# --- Scoreboard ---
+scoreboard:
+  enabled: false
+  title: "<gold>🎄 UprisingCore <red>🎄"
+  update-interval: 20   # ticks
+
+# --- MOTD ---
+motd:
+  enabled: false
+  line1: "<gold>🎄 UprisingCore SMP <red>🎄"
+  line2: "<gray>Competitive Survival Multiplayer"

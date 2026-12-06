@@ -1,0 +1,23 @@
+# UprisingCore - Screen Share Configuration
+# -------------------------------------------------
+
+# SS Chamber settings
+chamber:
+  # Set this using /uc screenshare or /ss gui → "Set Chamber Location"
+  world: "world"
+  x: 0
+  y: 200
+  z: 0
+  # Automatically build a 5x5x5 bedrock chamber at the location
+  auto-build: true
+
+# Punishment applied when a player disconnects during a screen share
+punishment:
+  # Duration in milliseconds (default: 3 days = 259200000 ms)
+  duration-ms: 259200000
+  reason: "Left screen share session without permission."
+  # Whether to automatically ban players who disconnect during SS
+  autoban-on-disconnect: true
+
+# IDs of villager NPCs (auto-managed, do not edit manually)
+villager-npcs: []

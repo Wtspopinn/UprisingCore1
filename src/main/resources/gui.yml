@@ -1,0 +1,32 @@
+# UprisingCore - GUI Configuration
+# -------------------------------------------------
+# Controls the visual theme of all UprisingCore GUIs.
+# MiniMessage is used for all display text.
+
+# --- Christmas Theme ---
+# When enabled, GUIs use Christmas colors (red/green/gold).
+# Set to false to use the default neutral theme.
+christmas-theme:
+  enabled: true
+  border-material: RED_STAINED_GLASS_PANE
+  accent-material: GREEN_STAINED_GLASS_PANE
+  highlight-material: YELLOW_STAINED_GLASS_PANE
+
+# --- GUI Titles ---
+titles:
+  shop:         "<red>🎄 UprisingCore Shop 🎄"
+  kits:         "<red>🎄 Kits 🎄"
+  kits-editor:  "<dark_red>🎄 Kit Editor 🎄"
+  punishments:  "<dark_red>🎄 Punishments 🎄"
+  screenshare:  "<red>🎄 Screen Share Management 🎄"
+  events:       "<red>🎄 Event Management 🎄"
+  confirm:      "<red>🎄 Confirm Action 🎄"
+
+# --- Button Labels ---
+buttons:
+  close: "<red>✕ Close"
+  back:  "<yellow>← Back"
+  next:  "<green>Next Page →"
+  prev:  "<red>← Previous Page"
+  confirm: "<green>✓ Confirm"
+  cancel:  "<red>✗ Cancel"

@@ -1,0 +1,76 @@
+# UprisingCore - Events Configuration
+# -------------------------------------------------
+
+# Automatic event scheduler
+scheduler:
+  enabled: true
+  # Minimum seconds between events (15 min = 900)
+  min-interval: 900
+  # Maximum seconds between events (20 min = 1200)
+  max-interval: 1200
+
+# Individual event settings
+events:
+
+  # -------------------------------------------------
+  # King of the Hill
+  # -------------------------------------------------
+  koth:
+    enabled: true
+    name: "King of the Hill"
+    description: "Stand on the hill and capture it!"
+    # Whether this event is included in automatic rotation
+    automatic: true
+    # Total event duration in seconds (10 min = 600)
+    duration: 600
+    # Time (seconds) a player must hold the hill to win
+    capture-time: 60
+    # Announcements
+    start-message: "<gold>⚔ <bold>King of the Hill <reset><gold>has begun! Capture the hill to win!"
+    end-message:   "<gold>⚔ <bold>King of the Hill <reset><gold>has ended!"
+    # Rewards for winning
+    rewards:
+      coins: 500
+      # Console commands to run. Use {player} as placeholder.
+      commands: []
+    # Capture zone (set with /uc koth setpos1 / setpos2)
+    location:
+      world: world
+      min-x: -5
+      min-y: 95
+      min-z: -5
+      max-x: 5
+      max-y: 105
+      max-z: 5
+
+  # -------------------------------------------------
+  # Double Coins
+  # -------------------------------------------------
+  double-coins:
+    enabled: true
+    name: "Double Coins"
+    description: "All coin rewards are doubled!"
+    automatic: true
+    # Duration in seconds (10 min = 600)
+    duration: 600
+    # Coin multiplier during this event
+    multiplier: 2.0
+    start-message: "<gold>💰 <bold>Double Coins <reset><gold>event has started! All coins are <yellow>DOUBLED<gold>!"
+    end-message:   "<gold>💰 <bold>Double Coins <reset><gold>event has ended. Normal rates restored."
+
+  # -------------------------------------------------
+  # Kill Event
+  # -------------------------------------------------
+  kill-event:
+    enabled: true
+    name: "Kill Event"
+    description: "Get the most kills to win!"
+    automatic: true
+    # Duration in seconds (10 min = 600)
+    duration: 600
+    start-message: "<red>⚔ <bold>Kill Event <reset><red>has started! Get the most kills to win!"
+    end-message:   "<red>⚔ <bold>Kill Event <reset><red>has ended! Rewards have been distributed."
+    rewards:
+      first:  500
+      second: 300
+      third:  100

@@ -1,0 +1,13 @@
+# UprisingCore - Economy Configuration
+# -------------------------------------------------
+
+# Currency names
+currency:
+  singular: "Coin"
+  plural:   "Coins"
+
+# Starting balance for new players
+starting-balance: 0
+
+# Coins awarded per PvP kill (before multipliers)
+coin-per-kill: 5

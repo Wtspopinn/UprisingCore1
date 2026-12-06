@@ -1,0 +1,183 @@
+# UprisingCore - Kits Configuration
+# -------------------------------------------------
+# Kit fields:
+#   name:          Display name (MiniMessage)
+#   icon:          Material name for the GUI icon
+#   icon-data:     Custom model data for the icon (0 = default)
+#   price:         Cost in Coins (0 = free)
+#   cooldown:      Cooldown in seconds (0 = no cooldown, 86400 = 24 hours)
+#   permission:    Required permission node ("" = none)
+#   max-claims:    Maximum times a player can claim (-1 = unlimited)
+#   death-claim:   Whether the cooldown resets on death
+#   enabled:       Whether the kit is active
+#   description:   List of lore lines shown in the GUI
+#   contents:      List of items in the kit
+
+kits:
+  starter:
+    name: "<green>Starter Kit"
+    icon: CHEST
+    icon-data: 0
+    price: 0
+    cooldown: 86400
+    permission: ""
+    max-claims: -1
+    death-claim: false
+    enabled: true
+    description:
+      - "<gray>Your starter gear to get going!"
+      - "<gray>Cooldown: <white>24 hours"
+    contents:
+      - material: STONE_SWORD
+        amount: 1
+        name: "<gray>Stone Sword"
+        enchantments: {}
+      - material: COOKED_BEEF
+        amount: 16
+        name: ""
+        enchantments: {}
+      - material: OAK_LOG
+        amount: 32
+        name: ""
+        enchantments: {}
+      - material: TORCH
+        amount: 16
+        name: ""
+        enchantments: {}
+
+  warrior:
+    name: "<red>Warrior Kit"
+    icon: IRON_SWORD
+    icon-data: 0
+    price: 100
+    cooldown: 43200
+    permission: ""
+    max-claims: -1
+    death-claim: false
+    enabled: true
+    description:
+      - "<gray>Gear up for battle!"
+      - "<yellow>Price: <gold>100 Coins"
+      - "<gray>Cooldown: <white>12 hours"
+    contents:
+      - material: IRON_SWORD
+        amount: 1
+        name: "<red>Iron Sword"
+        enchantments:
+          sharpness: 2
+      - material: IRON_HELMET
+        amount: 1
+        name: ""
+        enchantments: {}
+      - material: IRON_CHESTPLATE
+        amount: 1
+        name: ""
+        enchantments: {}
+      - material: IRON_LEGGINGS
+        amount: 1
+        name: ""
+        enchantments: {}
+      - material: IRON_BOOTS
+        amount: 1
+        name: ""
+        enchantments: {}
+      - material: COOKED_BEEF
+        amount: 32
+        name: ""
+        enchantments: {}
+
+  archer:
+    name: "<yellow>Archer Kit"
+    icon: BOW
+    icon-data: 0
+    price: 150
+    cooldown: 43200
+    permission: ""
+    max-claims: -1
+    death-claim: false
+    enabled: true
+    description:
+      - "<gray>Strike from a distance!"
+      - "<yellow>Price: <gold>150 Coins"
+      - "<gray>Cooldown: <white>12 hours"
+    contents:
+      - material: BOW
+        amount: 1
+        name: "<yellow>Hunter's Bow"
+        enchantments:
+          power: 2
+          infinity: 1
+      - material: ARROW
+        amount: 1
+        name: ""
+        enchantments: {}
+      - material: LEATHER_HELMET
+        amount: 1
+        name: ""
+        enchantments: {}
+      - material: LEATHER_CHESTPLATE
+        amount: 1
+        name: ""
+        enchantments: {}
+      - material: LEATHER_LEGGINGS
+        amount: 1
+        name: ""
+        enchantments: {}
+      - material: LEATHER_BOOTS
+        amount: 1
+        name: ""
+        enchantments: {}
+      - material: COOKED_BEEF
+        amount: 16
+        name: ""
+        enchantments: {}
+
+  vip:
+    name: "<gold>VIP Kit"
+    icon: NETHER_STAR
+    icon-data: 0
+    price: 0
+    cooldown: 86400
+    permission: "uprisingcore.kit.vip"
+    max-claims: -1
+    death-claim: false
+    enabled: true
+    description:
+      - "<gold>Exclusive VIP gear!"
+      - "<gray>Requires VIP rank."
+      - "<gray>Cooldown: <white>24 hours"
+    contents:
+      - material: DIAMOND_SWORD
+        amount: 1
+        name: "<aqua>VIP Blade"
+        enchantments:
+          sharpness: 3
+          unbreaking: 2
+      - material: DIAMOND_HELMET
+        amount: 1
+        name: "<aqua>VIP Helmet"
+        enchantments:
+          protection: 2
+      - material: DIAMOND_CHESTPLATE
+        amount: 1
+        name: "<aqua>VIP Chestplate"
+        enchantments:
+          protection: 2
+      - material: DIAMOND_LEGGINGS
+        amount: 1
+        name: "<aqua>VIP Leggings"
+        enchantments:
+          protection: 2
+      - material: DIAMOND_BOOTS
+        amount: 1
+        name: "<aqua>VIP Boots"
+        enchantments:
+          protection: 2
+      - material: GOLDEN_APPLE
+        amount: 8
+        name: ""
+        enchantments: {}
+      - material: COOKED_BEEF
+        amount: 32
+        name: ""
+        enchantments: {}

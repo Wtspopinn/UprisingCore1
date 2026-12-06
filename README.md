@@ -1,0 +1,258 @@
+# 🎄 UprisingCore — Christmas-Themed SMP Core Plugin
+
+A fully-featured, production-ready Minecraft SMP core plugin for Paper/Spigot 1.20.4+.
+Built with a consistent Christmas-themed GUI aesthetic, competitive PvP systems, and deep configurability.
+
+---
+
+## 📋 Features
+
+| System | Details |
+|---|---|
+| **Economy** | Vault-compatible coin system, /coins top leaderboard, multiplier support |
+| **Shop** | Multi-category paginated GUI + Villager NPC shop, purchase confirmation |
+| **Kits** | GUI browser + in-game admin editor with live item editing |
+| **Events** | KOTH, Double Coins, Kill Event — with auto-rotating scheduler |
+| **Killstreaks** | Milestones at 5/10/15/20 kills, anti-abuse, coin bonuses, titles |
+| **Screen Share** | Bedrock chamber, freeze, auto-ban on disconnect, staff GUI |
+| **Punishments** | Ban/TempBan/Unban/Kick with GUI management and confirmation dialogs |
+| **Staff Tools** | Freeze, Vanish, Staff Chat, InvSee, EnderChest inspect |
+| **Combat** | Anti-logout combat tagging with configurable punishments |
+| **PlaceholderAPI** | 15+ `%uprisingcore_*%` placeholders for scoreboards/HUDs |
+
+---
+
+## 🔧 Requirements
+
+| Requirement | Version |
+|---|---|
+| Java | 21+ |
+| Paper / Spigot | 1.20.4 |
+| **Vault** | Any (required) |
+| An economy provider | EssentialsX Economy recommended |
+| **LuckPerms** | Optional (any permissions plugin works) |
+| **PlaceholderAPI** | Optional |
+
+---
+
+## 🏗️ Building from Source
+
+### Prerequisites
+- Maven 3.8+ installed
+- Java 21 JDK
+
+### Steps
+```bash
+git clone https://github.com/UprisingMC/UprisingCore.git
+cd UprisingCore
+mvn clean package -q
+# Output: target/UprisingCore-1.0.0.jar
+```
+
+The maven-shade-plugin bundles all shaded dependencies automatically.
+Vault, PlaceholderAPI, and Paper API are `provided` scope — supply them on the server, not in the jar.
+
+---
+
+## 📦 Installation
+
+1. Download or build `UprisingCore-1.0.0.jar`
+2. Place it in your server's `plugins/` folder
+3. Install **Vault** and an economy plugin (e.g. EssentialsX)
+4. Start the server — all config files are auto-generated in `plugins/UprisingCore/`
+5. Optionally install **PlaceholderAPI** for scoreboard support
+
+---
+
+## 📁 File Structure
+
+```
+plugins/UprisingCore/
+├── config.yml          ← General settings, PvP, spawn, modules
+├── messages.yml        ← All player-facing messages (MiniMessage)
+├── gui.yml             ← GUI titles, theme toggle, button labels
+├── economy.yml         ← Currency name, starting balance, kill coins
+├── shop.yml            ← All shop categories and items with prices
+├── kits.yml            ← Kit definitions (auto-managed by /kits editor)
+├── events.yml          ← KOTH, Double Coins, Kill Event settings
+├── punishments.yml     ← Active bans and punishment history (auto-managed)
+├── screenshare.yml     ← Chamber location, disconnect punishment settings
+├── killstreaks.yml     ← Milestones, rewards, anti-abuse rules
+├── playerdata/         ← Per-player YAML data files ({uuid}.yml)
+├── events/             ← Reserved for future custom event configs
+└── backups/            ← Reserved for future auto-backup system
+```
+
+---
+
+## 🎮 Commands
+
+### Player Commands
+| Command | Description |
+|---|---|
+| `/coins` | View your balance |
+| `/coins top` | View the top 10 richest players |
+| `/kits` | Open the kits browser |
+| `/kit <name>` | Claim a kit by ID |
+| `/shop` | Open the shop |
+| `/shop [category]` | Open a specific shop category |
+
+### Staff Commands
+| Command | Permission | Description |
+|---|---|---|
+| `/ban <player> <reason>` | `uprisingcore.ban` | Permanently ban |
+| `/tempban <player> <duration> <reason>` | `uprisingcore.tempban` | Temp ban (10m/1h/3d/perm) |
+| `/unban <player>` | `uprisingcore.unban` | Unban a player |
+| `/kick <player> [reason]` | `uprisingcore.kick` | Kick a player |
+| `/freeze <player>` | `uprisingcore.freeze` | Freeze/unfreeze |
+| `/vanish` | `uprisingcore.vanish` | Toggle vanish |
+| `/staffchat [msg]` | `uprisingcore.staffchat` | Toggle/send staff chat |
+| `/ss <player>` | `uprisingcore.screenshare` | Start screen share |
+| `/ssgui` | `uprisingcore.screenshare` | SS management GUI |
+
+### Admin Commands (`/uprisingcore` / `/uc`)
+| Sub-command | Description |
+|---|---|
+| `/uc help` | Show all commands |
+| `/uc reload` | Reload all configs |
+| `/uc shop` | Open shop |
+| `/uc kits` | Open kits GUI |
+| `/uc bans` | Ban management GUI |
+| `/uc screenshare` | SS management GUI |
+| `/uc events` | Events management GUI |
+| `/uc events start <id>` | Start a specific event |
+| `/uc events stop` | Stop current event |
+| `/uc events list` | List all events |
+| `/uc koth setpos1` | Set KOTH capture zone corner 1 |
+| `/uc koth setpos2` | Set KOTH capture zone corner 2 |
+| `/uc invsee <player>` | Inspect player inventory |
+| `/uc echest <player>` | Inspect ender chest |
+| `/uc broadcast <msg>` | Server-wide announcement |
+| `/kits editor` | Open the kit editor GUI |
+| `/shop spawnvillager <category>` | Spawn a shop NPC |
+| `/shop removevillager` | Remove nearest shop NPC |
+| `/coins give/remove/set <player> <amt>` | Admin economy control |
+
+---
+
+## 🏆 PlaceholderAPI Placeholders
+
+| Placeholder | Returns |
+|---|---|
+| `%uprisingcore_coins%` | Coin balance |
+| `%uprisingcore_coins_formatted%` | "1,000 Coins" |
+| `%uprisingcore_kills%` | Total kills |
+| `%uprisingcore_deaths%` | Total deaths |
+| `%uprisingcore_kdr%` | Kill/death ratio |
+| `%uprisingcore_killstreak%` | Current killstreak |
+| `%uprisingcore_highest_streak%` | All-time best killstreak |
+| `%uprisingcore_playtime%` | Formatted playtime |
+| `%uprisingcore_event_name%` | Running event name |
+| `%uprisingcore_event_running%` | true / false |
+| `%uprisingcore_event_time%` | MM:SS remaining |
+| `%uprisingcore_coin_multiplier%` | Current multiplier (e.g. 2.0) |
+| `%uprisingcore_combat_tagged%` | true / false |
+| `%uprisingcore_combat_time%` | Seconds of combat tag remaining |
+| `%uprisingcore_online_players%` | Online player count |
+
+---
+
+## 🔑 Key Permissions
+
+| Node | Default | Description |
+|---|---|---|
+| `uprisingcore.*` | OP | All permissions |
+| `uprisingcore.admin` | OP | Full admin access |
+| `uprisingcore.shop` | Everyone | Use the shop |
+| `uprisingcore.kits` | Everyone | Browse/claim kits |
+| `uprisingcore.coins` | Everyone | View own balance |
+| `uprisingcore.ban` | OP | Ban players |
+| `uprisingcore.freeze` | OP | Freeze players |
+| `uprisingcore.vanish` | OP | Vanish mode |
+| `uprisingcore.vanish.see` | OP | See vanished staff |
+| `uprisingcore.screenshare` | OP | Screen share tools |
+| `uprisingcore.events.start` | OP | Start events |
+| `uprisingcore.kits.editor` | OP | Edit kits in-game |
+| `uprisingcore.kits.bypass.cooldown` | OP | Skip kit cooldowns |
+| `uprisingcore.kit.vip` | — | Claim the VIP kit |
+
+---
+
+## ⚙️ First-Time Setup
+
+### 1. Configure your economy provider
+Ensure Vault and an economy plugin are installed before UprisingCore starts.
+
+### 2. Set up the KOTH arena
+```
+/uc koth setpos1   ← stand at one corner of the capture zone
+/uc koth setpos2   ← stand at the opposite corner
+```
+
+### 3. Set up the Screen Share chamber
+```
+/ss gui → "Set Chamber Location"
+(stand at the desired SS chamber centre, then click the button)
+```
+The plugin will auto-build a 5×5×5 bedrock chamber around that point.
+
+### 4. Customise kits in-game
+```
+/kits editor → Click a kit → Left-click to edit contents
+```
+Drag and drop any items into the inventory, then close to save.
+
+### 5. Configure events
+Events auto-rotate every 15–20 minutes by default.
+Toggle the scheduler in `/uc events` or set `scheduler.enabled: false` in `events.yml`.
+
+### 6. Add shop items
+Edit `shop.yml` and run `/uc reload`, or the defaults provide a fully-stocked shop.
+
+### 7. Add villager shop NPCs
+```
+/shop spawnvillager weapons    ← spawns a Weapons shop NPC at your location
+/shop spawnvillager armor
+/shop removevillager           ← removes the nearest NPC
+```
+
+---
+
+## 🎄 Christmas GUI Theme
+
+All GUIs use a consistent Christmas visual style:
+- **Red stained glass pane** borders
+- **Green stained glass pane** accents  
+- **Gold** item highlights and text
+- Christmas emoji decorators (🎄🎁🏆⚔)
+- Confirm/Cancel dialogs before all destructive actions
+
+Disable the Christmas theme by editing `gui.yml`:
+```yaml
+christmas-theme:
+  enabled: false
+  border-material: BLACK_STAINED_GLASS_PANE
+```
+
+---
+
+## 📝 MiniMessage Formatting
+
+All messages use [MiniMessage](https://docs.advntr.dev/minimessage/format.html) format.
+
+**Common tags:**
+```
+<red>text</red>          → red text
+<gold><bold>text</bold>  → bold gold text
+<#FF5555>text            → custom hex colour
+<gradient:red:blue>text  → gradient
+<rainbow>text            → rainbow
+```
+
+---
+
+## 🐛 Support & Contributing
+
+For issues, feature requests, or contributions, open a GitHub issue or pull request.
+
+**Discord:** discord.gg/uprising
