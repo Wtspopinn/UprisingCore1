@@ -51,7 +51,7 @@ public final class GuiUtils {
         }
         meta.lore(lore);
         meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS,
-                          ItemFlag.HIDE_UNBREAKABLE, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+                          ItemFlag.HIDE_UNBREAKABLE);
         item.setItemMeta(meta);
         return item;
     }
@@ -172,7 +172,7 @@ public final class GuiUtils {
     public static ItemStack addGlow(ItemStack item) {
         ItemMeta meta = item.getItemMeta();
         if (meta == null) return item;
-        meta.addEnchant(Enchantment.UNBREAKING, 1, true);
+        meta.addEnchant(Enchantment.DURABILITY, 1, true);
         meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
         item.setItemMeta(meta);
         return item;

@@ -48,10 +48,10 @@ public class PunishmentManager {
                 String targetName = (String) entry.get("name");
                 String reason     = (String) entry.get("reason");
                 String staff      = (String) entry.get("staff");
-                long issuedAt     = ((Number) entry.getOrDefault("issued", 0L)).longValue();
-                long expires      = ((Number) entry.getOrDefault("expires", -1L)).longValue();
-                boolean active    = (Boolean) entry.getOrDefault("active", true);
-                String typeStr    = (String) entry.getOrDefault("type", "BAN");
+                long issuedAt     = ((Number) (entry.containsKey("issued") ? entry.get("issued") : 0L)).longValue();
+                long expires      = ((Number) (entry.containsKey("expires") ? entry.get("expires") : -1L)).longValue();
+                boolean active    = (Boolean) (entry.containsKey("active") ? entry.get("active") : true);
+                String typeStr    = (String) (entry.containsKey("type") ? entry.get("type") : "BAN");
                 Punishment.Type type;
                 try { type = Punishment.Type.valueOf(typeStr); }
                 catch (Exception ex) { type = Punishment.Type.BAN; }

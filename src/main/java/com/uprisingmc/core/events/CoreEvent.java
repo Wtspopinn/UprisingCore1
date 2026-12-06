@@ -92,7 +92,7 @@ public abstract class CoreEvent {
             net.kyori.adventure.text.minimessage.MiniMessage.miniMessage().deserialize(title),
             Math.max(0f, Math.min(1f, progress)),
             color,
-            BossBar.Overlay.SOLID
+            BossBar.Overlay.PROGRESS
         );
         for (Player p : Bukkit.getOnlinePlayers()) {
             p.showBossBar(bossBar);

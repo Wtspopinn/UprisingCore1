@@ -29,7 +29,7 @@ public class DoubleCoinsEvent extends CoreEvent {
         showBossBar(
             "<gold>💰 Double Coins <gray>| <yellow>" + (int) multiplier + "x <gray>active! "
                 + "<dark_gray>| <white>" + TimeUtil.toMMSS(secondsRemaining),
-            1f, BossBar.Color.GOLD
+            1f, BossBar.Color.YELLOW
         );
     }
 

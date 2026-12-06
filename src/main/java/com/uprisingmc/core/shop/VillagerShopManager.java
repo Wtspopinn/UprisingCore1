@@ -73,7 +73,7 @@ public class VillagerShopManager implements Listener {
         villager.setInvulnerable(true);
         villager.setPersistent(true);
         villager.setVillagerType(Villager.Type.PLAINS);
-        villager.setVillagerProfession(Villager.Profession.ARMORER);
+        villager.setProfession(Villager.Profession.ARMORER);
         villager.setVillagerLevel(5);
 
         villager.getPersistentDataContainer().set(SHOP_KEY, PersistentDataType.BOOLEAN, true);
