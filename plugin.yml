@@ -31,6 +31,16 @@ commands:
     usage: /kit <name>
     permission: uprisingcore.kits
 
+  afk:
+    description: Toggle AFK mode or set the AFK destination
+    usage: /afk [set]
+    permission: uprisingcore.afk
+
+  clear:
+    description: Clear your inventory or another player
+    usage: /clear [player]
+    permission: uprisingcore.clear
+
   coins:
     description: Manage your coin balance
     usage: /coins [balance|give|remove|set|top] [player] [amount]
@@ -96,6 +106,19 @@ permissions:
   uprisingcore.coins:
     description: View own coin balance
     default: true
+
+  uprisingcore.afk:
+    description: Use AFK mode
+    default: true
+  uprisingcore.afk.set:
+    description: Set the AFK destination
+    default: op
+  uprisingcore.clear:
+    description: Clear your own inventory
+    default: true
+  uprisingcore.clear.others:
+    description: Clear another player
+    default: op
 
   # --- Economy permissions ---
   uprisingcore.coins.balance:
@@ -224,6 +247,10 @@ permissions:
       uprisingcore.shop: true
       uprisingcore.kits: true
       uprisingcore.coins: true
+      uprisingcore.afk: true
+      uprisingcore.afk.set: true
+      uprisingcore.clear: true
+      uprisingcore.clear.others: true
       uprisingcore.coins.balance: true
       uprisingcore.coins.give: true
       uprisingcore.coins.remove: true

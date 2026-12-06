@@ -62,6 +62,9 @@ public class PlayerListener implements Listener {
         // End screen share if active
         plugin.getScreenShareManager().onPlayerDisconnect(player);
 
+        // Clear transient AFK state so reconnecting never earns offline AFK coins.
+        if (plugin.getAfkManager() != null) plugin.getAfkManager().forget(player);
+
         // Save player data
         plugin.getPlayerDataManager().saveAndUnloadAsync(player);
 

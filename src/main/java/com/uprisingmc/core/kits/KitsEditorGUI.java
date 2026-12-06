@@ -68,7 +68,7 @@ public class KitsEditorGUI implements InventoryHolder {
         }
 
         // Create new kit button
-        inventory.setItem(53, GuiUtils.named(Material.EMERALD,
+        inventory.setItem(46, GuiUtils.named(Material.EMERALD,
             "<green>✚ Create New Kit",
             "<gray>Click to create a new kit.",
             "<yellow>You will be prompted to enter a name."));
@@ -116,7 +116,7 @@ public class KitsEditorGUI implements InventoryHolder {
         if (slot == base + 8) { new KitsEditorGUI(plugin, viewer, page + 1).open(); return; }
 
         // Create new kit
-        if (slot == 53) {
+        if (slot == 46) {
             viewer.closeInventory();
             MessageUtil.send(viewer, "<gold>Enter the kit ID in chat (e.g. <white>warrior<gold>):");
             plugin.getStaffManager().awaitChatInput(viewer, input -> {

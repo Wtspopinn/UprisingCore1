@@ -1,6 +1,9 @@
 package com.uprisingmc.core;
 
 import com.uprisingmc.core.commands.MainCommand;
+import com.uprisingmc.core.commands.ClearCommand;
+import com.uprisingmc.core.afk.AfkCommand;
+import com.uprisingmc.core.afk.AfkManager;
 import com.uprisingmc.core.economy.CoinsCommand;
 import com.uprisingmc.core.economy.CoinsEconomy;
 import com.uprisingmc.core.economy.EconomyManager;
@@ -44,6 +47,7 @@ public class UprisingCore extends JavaPlugin {
     private KillstreakManager killstreakManager;
     private StaffManager staffManager;
     private CombatManager combatManager;
+    private AfkManager afkManager;
 
     @Override
     public void onEnable() {
@@ -82,7 +86,10 @@ public class UprisingCore extends JavaPlugin {
         // 9. Killstreak (depends on economyManager, eventManager)
         killstreakManager = new KillstreakManager(this);
 
-        // 10. Staff systems
+        // 10. AFK rewards and configured AFK destination
+        afkManager = new AfkManager(this);
+
+        // 11. Staff systems
         staffManager = new StaffManager(this);
         combatManager = new CombatManager(this);
 
@@ -115,6 +122,8 @@ public class UprisingCore extends JavaPlugin {
         if (playerDataManager != null) {
             playerDataManager.saveAll();
         }
+
+        if (afkManager != null) afkManager.shutdown();
 
         // Stop event scheduler
         if (eventScheduler != null) {
@@ -192,6 +201,12 @@ public class UprisingCore extends JavaPlugin {
         getCommand("kick").setExecutor(banCmd);
         getCommand("kick").setTabCompleter(banCmd);
 
+        // AFK and inventory commands
+        AfkCommand afkCmd = new AfkCommand(this);
+        getCommand("afk").setExecutor(afkCmd);
+        getCommand("afk").setTabCompleter(afkCmd);
+        getCommand("clear").setExecutor(new ClearCommand());
+
         // Screen share commands
         SSCommand ssCmd = new SSCommand(this);
         getCommand("ss").setExecutor(ssCmd);
@@ -231,4 +246,5 @@ public class UprisingCore extends JavaPlugin {
     public KillstreakManager getKillstreakManager() { return killstreakManager; }
     public StaffManager getStaffManager() { return staffManager; }
     public CombatManager getCombatManager() { return combatManager; }
+    public AfkManager getAfkManager() { return afkManager; }
 }

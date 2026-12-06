@@ -1,0 +1,19 @@
+UprisingCore upgrade - work in progress
+
+Implemented in this source update:
+- /afk toggles AFK mode and teleports to a configurable location.
+- /afk set saves the administrator's current location as the AFK destination.
+- AFK players receive 1 coin per full minute, using the existing economy multiplier and persistent player-data system.
+- /clear clears the player's inventory; /clear <player> clears an online player's inventory with permission.
+- Kill rewards remain configured at 5 coins per valid player kill in killstreaks.yml.
+- Kill Event first-place reward changed to 100 coins; second and third place values were preserved.
+- Fixed Kits Editor Create New Kit button conflict with the Next Page button.
+
+Not yet completed:
+- Full GUI and feature audit beyond the kit-editor conflict.
+- WeaponShop with admin-managed custom trades and coin purchases.
+- Scoreboard editing commands.
+- Screenshare flying-detection exemption and removal of the bedrock chamber behavior.
+- Full redesigned coin shop and purchase-flow audit.
+
+Do not install this as a finished replacement yet. Build and test this update first, and keep a backup of the currently working plugin JAR and plugin data folder.

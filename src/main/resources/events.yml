@@ -71,6 +71,6 @@ events:
     start-message: "<red>⚔ <bold>Kill Event <reset><red>has started! Get the most kills to win!"
     end-message:   "<red>⚔ <bold>Kill Event <reset><red>has ended! Rewards have been distributed."
     rewards:
-      first:  500
+      first:  100
       second: 300
       third:  100
