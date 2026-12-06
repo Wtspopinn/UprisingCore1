@@ -4,6 +4,7 @@ import com.uprisingmc.core.UprisingCore;
 import com.uprisingmc.core.gui.ConfirmGUI;
 import com.uprisingmc.core.util.GuiUtils;
 import com.uprisingmc.core.util.MessageUtil;
+import com.uprisingmc.core.util.InventoryUtil;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -32,6 +33,7 @@ public class ShopGUI implements InventoryHolder {
     // "categories" for the category selector, or a category ID for items
     private String mode;   // "categories" or category id
     private int page;
+    private boolean hasNextPage;
 
     private final List<String> categoryOrder = new ArrayList<>();
     private final List<String> itemOrder = new ArrayList<>();
@@ -46,7 +48,7 @@ public class ShopGUI implements InventoryHolder {
         this.mode = mode;
         this.page = page;
         this.inventory = Bukkit.createInventory(this, 54,
-            MM.deserialize("<red>🎄 UprisingCore Shop 🎄"));
+            MM.deserialize("<dark_red><bold>UPRISING <gray>• <gold>COIN MARKET"));
         populate();
     }
 
@@ -78,7 +80,7 @@ public class ShopGUI implements InventoryHolder {
                 catName,
                 "<gray>" + itemCount + " items available",
                 "",
-                "<yellow>Click to browse!");
+                "<gray>Browse available items", "", "<yellow>Click to view offers");
             GuiUtils.addGlow(display);
             inventory.setItem(contentSlots.get(i), display);
         }
@@ -86,7 +88,7 @@ public class ShopGUI implements InventoryHolder {
         // Balance display
         double balance = plugin.getEconomyManager().getBalance(viewer);
         inventory.setItem(49, GuiUtils.named(Material.GOLD_INGOT,
-            "<gold>💰 Your Balance",
+            "<gold>✦ Your Coin Balance",
             "<yellow>" + plugin.getEconomyManager().format(balance)));
 
         inventory.setItem(48, GuiUtils.closeButton());
@@ -112,19 +114,20 @@ public class ShopGUI implements InventoryHolder {
         // Navigation buttons
         boolean hasPrev = page > 0;
         boolean hasNext = end < shopItems.size();
+        this.hasNextPage = hasNext;
 
         if (hasPrev) inventory.setItem(45, GuiUtils.prevPageButton(page));
         if (hasNext) inventory.setItem(53, GuiUtils.nextPageButton(page + 2));
 
         // Back to categories
         inventory.setItem(46, GuiUtils.named(Material.ARROW,
-            "<yellow>← Back to Categories",
-            "<gray>Return to category selection."));
+            "<gold>← Back to Categories",
+            "<gray>Return to the market categories."));
 
         // Balance display
         double balance = plugin.getEconomyManager().getBalance(viewer);
         inventory.setItem(49, GuiUtils.named(Material.GOLD_INGOT,
-            "<gold>💰 Your Balance",
+            "<gold>✦ Your Coin Balance",
             "<yellow>" + plugin.getEconomyManager().format(balance),
             "",
             "<gray>Category: <white>" + plugin.getShopManager().getCategoryName(mode),
@@ -187,7 +190,7 @@ public class ShopGUI implements InventoryHolder {
             if (slot == 48) { viewer.closeInventory(); return; }
             if (slot == 46) { new ShopGUI(plugin, viewer, "categories", 0).open(); return; }
             if (slot == 45 && page > 0) { new ShopGUI(plugin, viewer, mode, page - 1).open(); return; }
-            if (slot == 53) { new ShopGUI(plugin, viewer, mode, page + 1).open(); return; }
+            if (slot == 53 && hasNextPage) { new ShopGUI(plugin, viewer, mode, page + 1).open(); return; }
 
             int idx = contentSlots.indexOf(slot);
             if (idx < 0 || idx >= itemOrder.size()) return;
@@ -205,13 +208,18 @@ public class ShopGUI implements InventoryHolder {
                 "Purchase " + si.getMaterial().name(),
                 desc,
                 p -> {
-                    if (!plugin.getEconomyManager().has(p, si.getPrice())) {
+                    ItemStack purchase = si.buildItemStack();
+                    if (!InventoryUtil.canFit(p.getInventory(), purchase)) {
+                        MessageUtil.send(p, "<red>Your inventory does not have enough space for this item.");
+                        new ShopGUI(plugin, p, mode, page).open();
+                        return;
+                    }
+                    if (!plugin.getEconomyManager().withdraw(p.getUniqueId(), si.getPrice())) {
                         MessageUtil.send(p, plugin.getConfigManager().getMessage("shop.cannot-afford"));
                         new ShopGUI(plugin, p, mode, page).open();
                         return;
                     }
-                    plugin.getEconomyManager().withdraw(p.getUniqueId(), si.getPrice());
-                    p.getInventory().addItem(si.buildItemStack());
+                    p.getInventory().addItem(purchase);
                     MessageUtil.send(p, plugin.getConfigManager().getMessage("shop.purchased",
                         "{item}", si.getMaterial().name().replace("_", " "),
                         "{amount}", String.valueOf(si.getAmount()),

@@ -22,7 +22,10 @@ import com.uprisingmc.core.screenshare.SSCommand;
 import com.uprisingmc.core.screenshare.ScreenShareManager;
 import com.uprisingmc.core.shop.ShopCommand;
 import com.uprisingmc.core.shop.ShopManager;
-import com.uprisingmc.core.shop.VillagerShopManager;
+import com.uprisingmc.core.scoreboard.ScoreboardManager;
+import com.uprisingmc.core.scoreboard.ScoreboardCommand;
+import com.uprisingmc.core.weaponshop.WeaponShopManager;
+import com.uprisingmc.core.weaponshop.WeaponShopCommand;
 import com.uprisingmc.core.staff.CombatManager;
 import com.uprisingmc.core.staff.StaffManager;
 import net.milkbowl.vault.economy.Economy;
@@ -41,13 +44,14 @@ public class UprisingCore extends JavaPlugin {
     private ScreenShareManager screenShareManager;
     private KitManager kitManager;
     private ShopManager shopManager;
-    private VillagerShopManager villagerShopManager;
     private EventManager eventManager;
     private EventScheduler eventScheduler;
     private KillstreakManager killstreakManager;
     private StaffManager staffManager;
     private CombatManager combatManager;
     private AfkManager afkManager;
+    private ScoreboardManager scoreboardManager;
+    private WeaponShopManager weaponShopManager;
 
     @Override
     public void onEnable() {
@@ -77,7 +81,6 @@ public class UprisingCore extends JavaPlugin {
 
         // 7. Shop (depends on economyManager)
         shopManager = new ShopManager(this);
-        villagerShopManager = new VillagerShopManager(this);
 
         // 8. Events (depends on economyManager)
         eventManager = new EventManager(this);
@@ -88,6 +91,8 @@ public class UprisingCore extends JavaPlugin {
 
         // 10. AFK rewards and configured AFK destination
         afkManager = new AfkManager(this);
+        scoreboardManager = new ScoreboardManager(this);
+        weaponShopManager = new WeaponShopManager(this);
 
         // 11. Staff systems
         staffManager = new StaffManager(this);
@@ -164,7 +169,7 @@ public class UprisingCore extends JavaPlugin {
         pm.registerEvents(combatManager, this);
         pm.registerEvents(staffManager, this);
         pm.registerEvents(eventManager, this);
-        pm.registerEvents(villagerShopManager, this);
+        pm.registerEvents(scoreboardManager, this);
     }
 
     private void registerCommands() {
@@ -205,7 +210,17 @@ public class UprisingCore extends JavaPlugin {
         AfkCommand afkCmd = new AfkCommand(this);
         getCommand("afk").setExecutor(afkCmd);
         getCommand("afk").setTabCompleter(afkCmd);
-        getCommand("clear").setExecutor(new ClearCommand());
+        ClearCommand clearCmd = new ClearCommand();
+        getCommand("clear").setExecutor(clearCmd);
+        getCommand("ucclear").setExecutor(clearCmd);
+
+        WeaponShopCommand weaponShopCmd = new WeaponShopCommand(this);
+        getCommand("weaponshop").setExecutor(weaponShopCmd);
+        getCommand("weaponshop").setTabCompleter(weaponShopCmd);
+
+        ScoreboardCommand scoreboardCmd = new ScoreboardCommand(this);
+        getCommand("ucboard").setExecutor(scoreboardCmd);
+        getCommand("ucboard").setTabCompleter(scoreboardCmd);
 
         // Screen share commands
         SSCommand ssCmd = new SSCommand(this);
@@ -227,6 +242,8 @@ public class UprisingCore extends JavaPlugin {
         kitManager.reload();
         shopManager.reload();
         punishmentManager.reload();
+        if (weaponShopManager != null) weaponShopManager.load();
+        if (scoreboardManager != null) { scoreboardManager.load(); scoreboardManager.updateAll(); }
         getLogger().info("[UprisingCore] Configuration reloaded!");
     }
 
@@ -240,11 +257,12 @@ public class UprisingCore extends JavaPlugin {
     public ScreenShareManager getScreenShareManager() { return screenShareManager; }
     public KitManager getKitManager() { return kitManager; }
     public ShopManager getShopManager() { return shopManager; }
-    public VillagerShopManager getVillagerShopManager() { return villagerShopManager; }
     public EventManager getEventManager() { return eventManager; }
     public EventScheduler getEventScheduler() { return eventScheduler; }
     public KillstreakManager getKillstreakManager() { return killstreakManager; }
     public StaffManager getStaffManager() { return staffManager; }
     public CombatManager getCombatManager() { return combatManager; }
     public AfkManager getAfkManager() { return afkManager; }
+    public ScoreboardManager getScoreboardManager() { return scoreboardManager; }
+    public WeaponShopManager getWeaponShopManager() { return weaponShopManager; }
 }

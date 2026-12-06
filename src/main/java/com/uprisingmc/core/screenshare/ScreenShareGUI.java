@@ -55,8 +55,8 @@ public class ScreenShareGUI implements InventoryHolder {
 
         // Set chamber location button (slot 7)
         inventory.setItem(7, GuiUtils.named(Material.COMPASS,
-            "<green>📍 Set Chamber Location",
-            "<gray>Sets the SS chamber to your current location.",
+            "<green>📍 Set Screen Share Location",
+            "<gray>Sets the SS teleport location to where you are standing.",
             "<yellow>Click to set."));
 
         // List active sessions

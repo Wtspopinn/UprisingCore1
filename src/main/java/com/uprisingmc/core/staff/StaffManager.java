@@ -14,10 +14,12 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
 import java.util.function.Consumer;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
 /**
@@ -31,10 +33,10 @@ public class StaffManager implements Listener, CommandExecutor, TabCompleter {
 
     private final Set<UUID> frozenPlayers = new HashSet<>();
     private final Set<UUID> vanishedPlayers = new HashSet<>();
-    private final Set<UUID> staffChatEnabled = new HashSet<>();
+    private final Set<UUID> staffChatEnabled = ConcurrentHashMap.newKeySet();
 
     // Chat input awaiting: UUID → consumer that processes the next chat message
-    private final Map<UUID, Consumer<String>> awaitingInput = new HashMap<>();
+    private final Map<UUID, Consumer<String>> awaitingInput = new ConcurrentHashMap<>();
 
     public StaffManager(UprisingCore plugin) {
         this.plugin = plugin;
@@ -121,10 +123,10 @@ public class StaffManager implements Listener, CommandExecutor, TabCompleter {
         UUID uuid = player.getUniqueId();
 
         // Check for awaited input
-        if (awaitingInput.containsKey(uuid)) {
+        Consumer<String> consumer = awaitingInput.remove(uuid);
+        if (consumer != null) {
             event.setCancelled(true);
             String msg = event.getMessage();
-            Consumer<String> consumer = awaitingInput.remove(uuid);
             Bukkit.getScheduler().runTask(plugin, () -> consumer.accept(msg));
             return;
         }
@@ -140,6 +142,14 @@ public class StaffManager implements Listener, CommandExecutor, TabCompleter {
     @EventHandler
     public void onJoinEvent(PlayerJoinEvent event) {
         onJoin(event.getPlayer());
+    }
+
+    @EventHandler
+    public void onQuitEvent(PlayerQuitEvent event) {
+        UUID uuid = event.getPlayer().getUniqueId();
+        awaitingInput.remove(uuid);
+        staffChatEnabled.remove(uuid);
+        frozenPlayers.remove(uuid);
     }
 
     // ==================== Chat Input Awaiting ====================

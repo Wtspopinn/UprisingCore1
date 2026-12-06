@@ -10,12 +10,12 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
+import org.bukkit.event.player.PlayerKickEvent;
 
 import java.util.*;
 
 /**
- * Manages screen-share sessions. Teleports suspects into a bedrock chamber,
- * freezes them, and auto-punishes on disconnect.
+ * Manages screen-share sessions. Uses a configured location, freezes suspects, and auto-punishes on disconnect.
  */
 public class ScreenShareManager implements Listener {
 
@@ -51,9 +51,8 @@ public class ScreenShareManager implements Listener {
         );
         activeSessions.put(suspect.getUniqueId(), session);
 
-        // Teleport suspect into chamber
-        ensureChamberBuilt(chamberLoc);
-        Location teleportTo = chamberLoc.clone().add(0.5, 1, 0.5);
+        // Teleport to the configured screenshare location without constructing or modifying blocks.
+        Location teleportTo = chamberLoc.clone().add(0.5, 0, 0.5);
         teleportTo.setYaw(suspect.getLocation().getYaw());
         teleportTo.setPitch(suspect.getLocation().getPitch());
         suspect.teleport(teleportTo, PlayerTeleportEvent.TeleportCause.PLUGIN);
@@ -162,6 +161,16 @@ public class ScreenShareManager implements Listener {
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)
+    public void onKick(PlayerKickEvent event) {
+        if (!isInSession(event.getPlayer())) return;
+        String reason = event.getReason().toLowerCase(Locale.ROOT);
+        if (reason.contains("flying is not enabled") || reason.contains("moved too quickly") || reason.contains("flying")) {
+            event.setCancelled(true);
+            event.getPlayer().setFallDistance(0);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
     public void onTeleport(PlayerTeleportEvent event) {
         UUID uuid = event.getPlayer().getUniqueId();
         if (!activeSessions.containsKey(uuid)) return;
@@ -188,32 +197,6 @@ public class ScreenShareManager implements Listener {
             cfg.getDouble("chamber.x"),
             cfg.getDouble("chamber.y"),
             cfg.getDouble("chamber.z"));
-    }
-
-    /**
-     * Build a 5×5×5 bedrock chamber around the given centre if blocks aren't already set.
-     */
-    private void ensureChamberBuilt(Location center) {
-        if (!plugin.getConfigManager().getScreenshare()
-            .getBoolean("chamber.auto-build", true)) return;
-
-        World world = center.getWorld();
-        if (world == null) return;
-        int cx = center.getBlockX(), cy = center.getBlockY(), cz = center.getBlockZ();
-
-        for (int x = -2; x <= 2; x++) {
-            for (int y = -1; y <= 3; y++) {
-                for (int z = -2; z <= 2; z++) {
-                    boolean isWall = x == -2 || x == 2 || y == -1 || y == 3 || z == -2 || z == 2;
-                    Block block = world.getBlockAt(cx + x, cy + y, cz + z);
-                    if (isWall) {
-                        if (block.getType() != Material.BEDROCK) block.setType(Material.BEDROCK);
-                    } else {
-                        if (block.getType() != Material.AIR) block.setType(Material.AIR);
-                    }
-                }
-            }
-        }
     }
 
     public void setChamberLocation(Location loc) {

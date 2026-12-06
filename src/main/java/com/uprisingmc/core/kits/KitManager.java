@@ -4,6 +4,7 @@ import com.uprisingmc.core.UprisingCore;
 import com.uprisingmc.core.player.PlayerData;
 import com.uprisingmc.core.util.MessageUtil;
 import com.uprisingmc.core.util.TimeUtil;
+import com.uprisingmc.core.util.InventoryUtil;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -136,8 +137,8 @@ public class KitManager {
             }
         }
 
-        // Inventory space check
-        if (!hasInventorySpace(player, kit.getContents())) {
+        // Inventory space check (accounts for compatible partial stacks as well as empty slots).
+        if (!InventoryUtil.canFitAll(player.getInventory(), kit.getContents())) {
             return ClaimResult.INVENTORY_FULL;
         }
 
@@ -187,19 +188,6 @@ public class KitManager {
     }
 
     // ==================== Helpers ====================
-
-    private boolean hasInventorySpace(Player player, ItemStack[] items) {
-        // Simple check: count non-null items
-        int needed = 0;
-        for (ItemStack item : items) {
-            if (item != null && item.getType() != Material.AIR) needed++;
-        }
-        int free = 0;
-        for (ItemStack slot : player.getInventory().getStorageContents()) {
-            if (slot == null || slot.getType() == Material.AIR) free++;
-        }
-        return free >= needed;
-    }
 
     @SuppressWarnings("unchecked")
     private Kit deserializeKit(String id, ConfigurationSection s) {

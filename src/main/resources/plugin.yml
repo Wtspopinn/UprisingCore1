@@ -16,6 +16,33 @@ commands:
     aliases: [ uc, uprising ]
     permission: uprisingcore.use
 
+  afk:
+    description: Toggle AFK mode or set the AFK destination
+    usage: /afk [set]
+    permission: uprisingcore.afk
+
+  clear:
+    description: Clear your inventory or an online player's inventory
+    usage: /clear [player]
+    permission: uprisingcore.clear
+
+  ucclear:
+    description: UprisingCore inventory clear command (alternative to /clear)
+    usage: /ucclear [player]
+    aliases: [clearinv]
+    permission: uprisingcore.clear
+
+  weaponshop:
+    description: Open the coin-based WeaponShop or manage its trades
+    usage: /weaponshop [add|edit|remove|list|reload]
+    permission: uprisingcore.weaponshop
+
+  ucboard:
+    description: Edit the UprisingCore sidebar scoreboard
+    usage: /ucboard <title|add|remove|clear|enable|disable|reload>
+    aliases: [sbedit, uprisingboard]
+    permission: uprisingcore.scoreboard.admin
+
   shop:
     description: Open the item shop
     usage: /shop [category]
@@ -111,6 +138,28 @@ permissions:
     description: Set a player's coin balance
     default: op
 
+  uprisingcore.afk:
+    description: Use AFK mode
+    default: true
+  uprisingcore.afk.set:
+    description: Set the AFK destination
+    default: op
+  uprisingcore.clear:
+    description: Clear your own inventory
+    default: true
+  uprisingcore.clear.others:
+    description: Clear another player's inventory
+    default: op
+  uprisingcore.weaponshop:
+    description: Access the WeaponShop
+    default: true
+  uprisingcore.weaponshop.admin:
+    description: Add, edit, remove, and reload WeaponShop trades
+    default: op
+  uprisingcore.scoreboard.admin:
+    description: Edit the server scoreboard
+    default: op
+
   # --- Punishment permissions ---
   uprisingcore.ban:
     description: Permanently ban a player
@@ -156,12 +205,6 @@ permissions:
   # --- Shop permissions ---
   uprisingcore.shop.admin:
     description: Shop administration
-    default: op
-  uprisingcore.shop.villager.create:
-    description: Create villager shop NPCs
-    default: op
-  uprisingcore.shop.villager.remove:
-    description: Remove villager shop NPCs
     default: op
 
   # --- Event permissions ---
@@ -222,6 +265,13 @@ permissions:
     children:
       uprisingcore.use: true
       uprisingcore.shop: true
+      uprisingcore.afk: true
+      uprisingcore.afk.set: true
+      uprisingcore.clear: true
+      uprisingcore.clear.others: true
+      uprisingcore.weaponshop: true
+      uprisingcore.weaponshop.admin: true
+      uprisingcore.scoreboard.admin: true
       uprisingcore.kits: true
       uprisingcore.coins: true
       uprisingcore.coins.balance: true
@@ -241,8 +291,6 @@ permissions:
       uprisingcore.kits.bypass.cooldown: true
       uprisingcore.kits.bypass.cost: true
       uprisingcore.shop.admin: true
-      uprisingcore.shop.villager.create: true
-      uprisingcore.shop.villager.remove: true
       uprisingcore.events.start: true
       uprisingcore.events.stop: true
       uprisingcore.events.create: true

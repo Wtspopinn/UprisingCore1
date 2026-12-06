@@ -1,19 +1,24 @@
-UprisingCore upgrade - work in progress
+UprisingCore upgrade status (2026-12-06)
 
 Implemented in this source update:
-- /afk toggles AFK mode and teleports to a configurable location.
-- /afk set saves the administrator's current location as the AFK destination.
-- AFK players receive 1 coin per full minute, using the existing economy multiplier and persistent player-data system.
-- /clear clears the player's inventory; /clear <player> clears an online player's inventory with permission.
-- Kill rewards remain configured at 5 coins per valid player kill in killstreaks.yml.
-- Kill Event first-place reward changed to 100 coins; second and third place values were preserved.
-- Fixed Kits Editor Create New Kit button conflict with the Next Page button.
+- /afk toggles AFK mode, teleports to an admin-configured destination (/afk set), and awards 1 fixed coin per full minute.
+- /clear clears the caller inventory, armor, offhand/extra slots, and cursor; /clear <player> supports online targets with permission.
+- Player kills award the configured 5 coins (killstreaks.yml); Kill Event first place is 100 coins (second/third retain their configured rewards).
+- Added /weaponshop with a villager-trade-style GUI and persistent coin purchases. Admin commands: add, edit price, remove, list, reload.
+- Added editable sidebar scoreboard with /ucboard title/add/remove/clear/enable/disable/reload; lines support %player%, %coins%, %kills%, %deaths%, %online%, %world%.
+- Reworked the regular shop title/presentation and prevented purchases when the player's inventory cannot fit the item. Both shops use the persistent UprisingCore coin economy.
+- Screenshare now teleports to the configured location without placing/removing blocks; added a guard against common vanilla flying/moved-too-quickly kick reasons during active SS.
+- Removed the old villager-shop listener/commands from active registration; custom villager-style trades are now managed by /weaponshop.
+- Fixed duplicate player death-stat increments (the death was counted by both PlayerListener and KillstreakManager).
+- Fixed Punishment History GUI to show all historical records (including expired/revoked/kick entries), not only active bans; right-click now shows details and only active bans can be unbanned.
+- Fixed Kits browser editor-button/next-page slot collision and guarded empty next-page controls.
+- Fixed kit inventory-space checks to account for existing compatible stacks.
+- Implemented the kit editor chat prompt cancellation instead of swallowing the literal "cancel" input.
+- Confirmation windows now display the action-specific title.
+- Kit Editor Create New Kit is at slot 46, separate from previous/close/info/next navigation controls.
 
-Not yet completed:
-- Full GUI and feature audit beyond the kit-editor conflict.
-- WeaponShop with admin-managed custom trades and coin purchases.
-- Scoreboard editing commands.
-- Screenshare flying-detection exemption and removal of the bedrock chamber behavior.
-- Full redesigned coin shop and purchase-flow audit.
+Not yet verified:
+- Full live-server GUI/feature regression testing, including configured kit max-claim/death-claim behavior and third-party plugin scoreboard compatibility.
+- Maven compilation and Paper runtime test; this environment does not currently have Maven or cached Paper dependencies. Run the GitHub Actions build before installing.
 
-Do not install this as a finished replacement yet. Build and test this update first, and keep a backup of the currently working plugin JAR and plugin data folder.
+IMPORTANT: Keep a backup of the working plugin JAR and the UprisingCore data folder before testing. Do not replace the live plugin until the GitHub Actions build succeeds and the new JAR has been tested on a backup/test server.

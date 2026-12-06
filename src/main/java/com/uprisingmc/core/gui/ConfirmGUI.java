@@ -33,7 +33,7 @@ public class ConfirmGUI implements InventoryHolder {
         this.cancelAction = cancelAction;
 
         this.inventory = Bukkit.createInventory(this, 27,
-            MM.deserialize("<red>🎄 <dark_red>Confirm Action <red>🎄"));
+            MM.deserialize("<dark_red>Confirm: <white>" + title));
 
         build(description);
     }

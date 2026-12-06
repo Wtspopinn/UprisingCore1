@@ -20,6 +20,7 @@ public final class AfkManager {
     private final File file;
     private final YamlConfiguration config;
     private final Map<UUID, Location> returnLocations = new ConcurrentHashMap<>();
+    private final Map<UUID, Long> nextRewardAt = new ConcurrentHashMap<>();
     private BukkitTask rewardTask;
 
     public AfkManager(UprisingCore plugin) {
@@ -54,6 +55,7 @@ public final class AfkManager {
     public boolean toggle(Player player) {
         if (isAfk(player)) {
             Location back = returnLocations.remove(player.getUniqueId());
+            nextRewardAt.remove(player.getUniqueId());
             if (back != null && back.getWorld() != null) player.teleport(back);
             MessageUtil.send(player, "<green>You are no longer AFK.");
             return false;
@@ -68,6 +70,7 @@ public final class AfkManager {
             return false;
         }
         returnLocations.put(player.getUniqueId(), player.getLocation().clone());
+        nextRewardAt.put(player.getUniqueId(), System.currentTimeMillis() + 60_000L);
         player.teleport(destination);
         MessageUtil.send(player, "<green>You are now AFK. You earn <yellow>1 coin <green>per minute.");
         return true;
@@ -75,10 +78,11 @@ public final class AfkManager {
 
     public boolean isAfk(Player player) { return returnLocations.containsKey(player.getUniqueId()); }
 
-    public void forget(Player player) { returnLocations.remove(player.getUniqueId()); }
+    public void forget(Player player) { returnLocations.remove(player.getUniqueId()); nextRewardAt.remove(player.getUniqueId()); }
 
     public void stop(Player player) {
         Location back = returnLocations.remove(player.getUniqueId());
+        nextRewardAt.remove(player.getUniqueId());
         if (back != null && back.getWorld() != null && player.isOnline()) player.teleport(back);
     }
 
@@ -94,19 +98,23 @@ public final class AfkManager {
 
     private void startRewards() {
         rewardTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+            long now = System.currentTimeMillis();
             for (UUID uuid : returnLocations.keySet()) {
                 Player player = Bukkit.getPlayer(uuid);
-                if (player != null && player.isOnline()) {
-                    plugin.getEconomyManager().deposit(uuid, 1.0);
+                Long rewardAt = nextRewardAt.get(uuid);
+                if (player != null && player.isOnline() && rewardAt != null && now >= rewardAt) {
+                    plugin.getEconomyManager().depositRaw(uuid, 1.0);
+                    nextRewardAt.put(uuid, rewardAt + 60_000L);
                     MessageUtil.send(player, "<green>+<yellow>1 coin <gray>for staying AFK.");
                 }
             }
-        }, 1200L, 1200L);
+        }, 20L, 20L);
     }
 
     public void shutdown() {
         if (rewardTask != null) rewardTask.cancel();
         returnLocations.clear();
+        nextRewardAt.clear();
     }
 
     private void save() {

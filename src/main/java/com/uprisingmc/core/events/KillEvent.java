@@ -73,7 +73,7 @@ public class KillEvent extends CoreEvent {
             .collect(Collectors.toList());
 
         var cfg = plugin.getConfigManager().getEvents();
-        double first  = cfg.getDouble("events.kill-event.rewards.first",  500);
+        double first  = cfg.getDouble("events.kill-event.rewards.first",  100);
         double second = cfg.getDouble("events.kill-event.rewards.second", 300);
         double third  = cfg.getDouble("events.kill-event.rewards.third",  100);
 

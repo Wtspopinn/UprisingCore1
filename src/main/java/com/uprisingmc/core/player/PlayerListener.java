@@ -96,12 +96,6 @@ public class PlayerListener implements Listener {
 
         event.deathMessage(MM.deserialize(deathMsg));
 
-        // Update player death count
-        PlayerData data = plugin.getPlayerDataManager().getPlayerData(dead);
-        if (data != null) {
-            data.addDeath();
-            plugin.getPlayerDataManager().markDirty(dead.getUniqueId());
-        }
     }
 
     @EventHandler

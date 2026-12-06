@@ -30,6 +30,7 @@ public class KitsEditorGUI implements InventoryHolder {
     private final Player viewer;
     private final Inventory inventory;
     private int page;
+    private boolean hasNextPage;
 
     private final List<String> kitOrder = new ArrayList<>();
 
@@ -76,6 +77,7 @@ public class KitsEditorGUI implements InventoryHolder {
         // Navigation
         boolean hasPrev = page > 0;
         boolean hasNext = end < allKits.size();
+        this.hasNextPage = hasNext;
         GuiUtils.placeNavigation(inventory, hasPrev, hasNext, page, "<gold>⚙ Kit Editor");
     }
 
@@ -113,13 +115,18 @@ public class KitsEditorGUI implements InventoryHolder {
         int base = 45;
         if (slot == base && page > 0) { new KitsEditorGUI(plugin, viewer, page - 1).open(); return; }
         if (slot == base + 3) { viewer.closeInventory(); return; }
-        if (slot == base + 8) { new KitsEditorGUI(plugin, viewer, page + 1).open(); return; }
+        if (slot == base + 8 && hasNextPage) { new KitsEditorGUI(plugin, viewer, page + 1).open(); return; }
 
         // Create new kit
         if (slot == 46) {
             viewer.closeInventory();
             MessageUtil.send(viewer, "<gold>Enter the kit ID in chat (e.g. <white>warrior<gold>):");
             plugin.getStaffManager().awaitChatInput(viewer, input -> {
+                if (input.equalsIgnoreCase("cancel")) {
+                    MessageUtil.send(viewer, "<yellow>Kit creation cancelled.");
+                    new KitsEditorGUI(plugin, viewer, page).open();
+                    return;
+                }
                 if (input.isEmpty() || input.contains(" ")) {
                     MessageUtil.send(viewer, "<red>Invalid kit ID. No spaces allowed.");
                     new KitsEditorGUI(plugin, viewer, 0).open();

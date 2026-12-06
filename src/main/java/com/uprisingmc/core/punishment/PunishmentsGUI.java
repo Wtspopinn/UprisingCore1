@@ -52,9 +52,7 @@ public class PunishmentsGUI implements InventoryHolder {
         inventory.clear();
         GuiUtils.fillBorder(inventory);
 
-        List<Punishment> punishments = mode == Mode.ACTIVE_BANS
-            ? plugin.getPunishmentManager().getActiveBans()
-            : plugin.getPunishmentManager().getActiveBans(); // could extend for history
+        List<Punishment> punishments = getDisplayedPunishments();
 
         int itemsPerPage = 28; // 4 rows × 7 columns
         int start = page * itemsPerPage;
@@ -122,7 +120,7 @@ public class PunishmentsGUI implements InventoryHolder {
             new PunishmentsGUI(plugin, viewer, mode, page - 1).open();
             return;
         }
-        if (slot == 53) {
+        if (slot == 53 && (page + 1) * 28 < getDisplayedPunishments().size()) {
             new PunishmentsGUI(plugin, viewer, mode, page + 1).open();
             return;
         }
@@ -137,14 +135,27 @@ public class PunishmentsGUI implements InventoryHolder {
         if (clicked == null || clicked.getType() == Material.AIR) return;
         if (!GuiUtils.getContentSlots(54).contains(slot)) return;
 
-        List<Punishment> bans = plugin.getPunishmentManager().getActiveBans();
+        List<Punishment> bans = getDisplayedPunishments();
         int itemsPerPage = 28;
         int index = (page * itemsPerPage) + GuiUtils.getContentSlots(54).indexOf(slot);
         if (index < 0 || index >= bans.size()) return;
 
         Punishment target = bans.get(index);
 
+        if (event.isRightClick()) {
+            com.uprisingmc.core.util.MessageUtil.send(viewer, "<gold>Punishment details for <white>" + target.getTargetName());
+            com.uprisingmc.core.util.MessageUtil.send(viewer, "<gray>Type: <yellow>" + target.getType() + " <dark_gray>| <gray>Active: " + (target.isActiveBan() ? "<green>Yes" : "<red>No"));
+            com.uprisingmc.core.util.MessageUtil.send(viewer, "<gray>Reason: <white>" + target.getReason());
+            com.uprisingmc.core.util.MessageUtil.send(viewer, "<gray>Staff: <white>" + target.getStaff());
+            com.uprisingmc.core.util.MessageUtil.send(viewer, "<gray>Issued: <white>" + DATE_FMT.format(new Date(target.getIssuedAt())));
+            return;
+        }
+
         if (event.isLeftClick()) {
+            if (mode != Mode.ACTIVE_BANS || !target.isActiveBan()) {
+                com.uprisingmc.core.util.MessageUtil.send(viewer, "<red>Only active bans can be removed here.");
+                return;
+            }
             if (!viewer.hasPermission("uprisingcore.unban")) return;
             viewer.closeInventory();
             ConfirmGUI confirm = new ConfirmGUI(viewer,
@@ -161,6 +172,12 @@ public class PunishmentsGUI implements InventoryHolder {
             );
             confirm.open();
         }
+    }
+
+    private List<Punishment> getDisplayedPunishments() {
+        return mode == Mode.ACTIVE_BANS
+            ? plugin.getPunishmentManager().getActiveBans()
+            : plugin.getPunishmentManager().getAllPunishments();
     }
 
     public void open() {

@@ -31,6 +31,7 @@ public class KitsGUI implements InventoryHolder {
     private final Player viewer;
     private final Inventory inventory;
     private int page;
+    private boolean hasNextPage;
 
     // Maps content slot index → kit ID
     private final List<String> kitOrder = new ArrayList<>();
@@ -73,11 +74,12 @@ public class KitsGUI implements InventoryHolder {
         // Navigation
         boolean hasPrev = page > 0;
         boolean hasNext = end < available.size();
+        this.hasNextPage = hasNext;
         GuiUtils.placeNavigation(inventory, hasPrev, hasNext, page, "<gold>🎁 Kits");
 
         // Admin button: editor
         if (viewer.hasPermission("uprisingcore.kits.editor")) {
-            inventory.setItem(53, GuiUtils.named(Material.WRITABLE_BOOK,
+            inventory.setItem(47, GuiUtils.named(Material.WRITABLE_BOOK,
                 "<gold>⚙ Kit Editor",
                 "<gray>Click to open the kit editor."));
         }
@@ -175,12 +177,12 @@ public class KitsGUI implements InventoryHolder {
             new KitsGUI(plugin, viewer, page - 1).open(); return;
         }
         if (slot == base + 3) { viewer.closeInventory(); return; }
-        if (slot == base + 8) {
+        if (slot == base + 8 && hasNextPage) {
             new KitsGUI(plugin, viewer, page + 1).open(); return;
         }
 
         // Editor button
-        if (slot == 53 && viewer.hasPermission("uprisingcore.kits.editor")) {
+        if (slot == 47 && viewer.hasPermission("uprisingcore.kits.editor")) {
             new KitsEditorGUI(plugin, viewer).open(); return;
         }
 

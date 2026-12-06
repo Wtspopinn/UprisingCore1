@@ -32,28 +32,8 @@ public class ShopCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        // /shop spawnvillager <category> <name>
-        if (args.length >= 2 && args[0].equalsIgnoreCase("spawnvillager")) {
-            if (!player.hasPermission("uprisingcore.shop.villager.create")) {
-                MessageUtil.send(player, plugin.getConfigManager().getMessage("no-permission"));
-                return true;
-            }
-            String category = args[1];
-            String name = args.length > 2 ? buildName(args, 2) : "<gold>⭐ Shop";
-            plugin.getVillagerShopManager().spawnShopVillager(player.getLocation(), category, name);
-            MessageUtil.send(player, "<green>Shop villager spawned for category: <white>" + category);
-            return true;
-        }
-
-        // /shop removevillager
-        if (args.length >= 1 && args[0].equalsIgnoreCase("removevillager")) {
-            if (!player.hasPermission("uprisingcore.shop.villager.remove")) {
-                MessageUtil.send(player, plugin.getConfigManager().getMessage("no-permission"));
-                return true;
-            }
-            boolean removed = plugin.getVillagerShopManager().removeNearestShopVillager(player);
-            if (removed) MessageUtil.send(player, "<green>Shop villager removed.");
-            else MessageUtil.send(player, "<red>No shop villager found within 5 blocks.");
+        if (args.length > 0 && (args[0].equalsIgnoreCase("spawnvillager") || args[0].equalsIgnoreCase("removevillager"))) {
+            MessageUtil.send(player, "<yellow>Villager custom trades have moved to <gold>/weaponshop<yellow>.");
             return true;
         }
 
@@ -71,28 +51,14 @@ public class ShopCommand implements CommandExecutor, TabCompleter {
         return true;
     }
 
-    private String buildName(String[] args, int from) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = from; i < args.length; i++) {
-            if (i > from) sb.append(" ");
-            sb.append(args[i]);
-        }
-        return sb.toString();
-    }
-
     @Override
     public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command cmd,
                                       @NotNull String label, @NotNull String[] args) {
         List<String> completions = new ArrayList<>();
         if (args.length == 1) {
             String partial = args[0].toLowerCase();
-            List.of("spawnvillager", "removevillager").stream()
-                .filter(s -> s.startsWith(partial)).forEach(completions::add);
             plugin.getShopManager().getCategoryIds().stream()
                 .filter(c -> c.startsWith(partial)).forEach(completions::add);
-        } else if (args.length == 2 && args[0].equalsIgnoreCase("spawnvillager")) {
-            plugin.getShopManager().getCategoryIds().stream()
-                .filter(c -> c.startsWith(args[1].toLowerCase())).forEach(completions::add);
         }
         return completions;
     }

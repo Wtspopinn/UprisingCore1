@@ -1,6 +1,6 @@
 # 🎄 UprisingCore — Christmas-Themed SMP Core Plugin
 
-A fully-featured, production-ready Minecraft SMP core plugin for Paper/Spigot 1.20.4+.
+A configurable Minecraft SMP core plugin for Paper 1.20.4+ (Java 21). Build and test the generated JAR on a backup server before replacing a live plugin.
 Built with a consistent Christmas-themed GUI aesthetic, competitive PvP systems, and deep configurability.
 
 ---
@@ -10,11 +10,11 @@ Built with a consistent Christmas-themed GUI aesthetic, competitive PvP systems,
 | System | Details |
 |---|---|
 | **Economy** | Vault-compatible coin system, /coins top leaderboard, multiplier support |
-| **Shop** | Multi-category paginated GUI + Villager NPC shop, purchase confirmation |
+| **Shop** | Multi-category paginated coin shop + separate villager-trade-style WeaponShop |
 | **Kits** | GUI browser + in-game admin editor with live item editing |
 | **Events** | KOTH, Double Coins, Kill Event — with auto-rotating scheduler |
 | **Killstreaks** | Milestones at 5/10/15/20 kills, anti-abuse, coin bonuses, titles |
-| **Screen Share** | Bedrock chamber, freeze, auto-ban on disconnect, staff GUI |
+| **Screen Share** | Configured teleport location, freeze, flying-kick guard, auto-ban on disconnect, staff GUI |
 | **Punishments** | Ban/TempBan/Unban/Kick with GUI management and confirmation dialogs |
 | **Staff Tools** | Freeze, Vanish, Staff Chat, InvSee, EnderChest inspect |
 | **Combat** | Anti-logout combat tagging with configurable punishments |
@@ -96,6 +96,9 @@ plugins/UprisingCore/
 | `/kit <name>` | Claim a kit by ID |
 | `/shop` | Open the shop |
 | `/shop [category]` | Open a specific shop category |
+| `/weaponshop` | Open the coin-based WeaponShop |
+| `/afk` | Toggle AFK mode (1 coin per full minute) |
+| `/clear` or `/ucclear` | Clear your inventory, armor, offhand, and cursor |
 
 ### Staff Commands
 | Command | Permission | Description |
@@ -109,6 +112,10 @@ plugins/UprisingCore/
 | `/staffchat [msg]` | `uprisingcore.staffchat` | Toggle/send staff chat |
 | `/ss <player>` | `uprisingcore.screenshare` | Start screen share |
 | `/ssgui` | `uprisingcore.screenshare` | SS management GUI |
+| `/afk set` | `uprisingcore.afk.set` | Save the AFK destination |
+| `/clear <player>` | `uprisingcore.clear.others` | Clear an online player inventory |
+| `/weaponshop add/edit/remove/list/reload` | `uprisingcore.weaponshop.admin` | Manage custom coin trades |
+| `/ucboard` | `uprisingcore.scoreboard.admin` | Edit the sidebar scoreboard |
 
 ### Admin Commands (`/uprisingcore` / `/uc`)
 | Sub-command | Description |
@@ -129,8 +136,7 @@ plugins/UprisingCore/
 | `/uc echest <player>` | Inspect ender chest |
 | `/uc broadcast <msg>` | Server-wide announcement |
 | `/kits editor` | Open the kit editor GUI |
-| `/shop spawnvillager <category>` | Spawn a shop NPC |
-| `/shop removevillager` | Remove nearest shop NPC |
+
 | `/coins give/remove/set <player> <amt>` | Admin economy control |
 
 ---
@@ -164,6 +170,11 @@ plugins/UprisingCore/
 | `uprisingcore.*` | OP | All permissions |
 | `uprisingcore.admin` | OP | Full admin access |
 | `uprisingcore.shop` | Everyone | Use the shop |
+| `uprisingcore.weaponshop` | Everyone | Use WeaponShop |
+| `uprisingcore.weaponshop.admin` | OP | Manage WeaponShop trades |
+| `uprisingcore.scoreboard.admin` | OP | Edit sidebar scoreboard |
+| `uprisingcore.afk.set` | OP | Set AFK location |
+| `uprisingcore.clear.others` | OP | Clear another player inventory |
 | `uprisingcore.kits` | Everyone | Browse/claim kits |
 | `uprisingcore.coins` | Everyone | View own balance |
 | `uprisingcore.ban` | OP | Ban players |
@@ -189,12 +200,12 @@ Ensure Vault and an economy plugin are installed before UprisingCore starts.
 /uc koth setpos2   ← stand at the opposite corner
 ```
 
-### 3. Set up the Screen Share chamber
+### 3. Set up the Screen Share location
 ```
-/ss gui → "Set Chamber Location"
-(stand at the desired SS chamber centre, then click the button)
+/ssgui → "Set Screen Share Location"
+(stand at the desired SS location, then click the button)
 ```
-The plugin will auto-build a 5×5×5 bedrock chamber around that point.
+UprisingCore teleports the player to this location but does not place or remove blocks.
 
 ### 4. Customise kits in-game
 ```
@@ -209,12 +220,14 @@ Toggle the scheduler in `/uc events` or set `scheduler.enabled: false` in `event
 ### 6. Add shop items
 Edit `shop.yml` and run `/uc reload`, or the defaults provide a fully-stocked shop.
 
-### 7. Add villager shop NPCs
+### 7. Configure WeaponShop trades
 ```
-/shop spawnvillager weapons    ← spawns a Weapons shop NPC at your location
-/shop spawnvillager armor
-/shop removevillager           ← removes the nearest NPC
+/weaponshop add starter_sword IRON_SWORD 1 125 <white>Iron Sword
+/weaponshop edit starter_sword 150
+/weaponshop remove starter_sword
+/weaponshop list
 ```
+Trades are saved in `plugins/UprisingCore/weaponshop.yml`.
 
 ---
 
@@ -256,3 +269,19 @@ All messages use [MiniMessage](https://docs.advntr.dev/minimessage/format.html) 
 For issues, feature requests, or contributions, open a GitHub issue or pull request.
 
 **Discord:** discord.gg/uprising
+
+## Added economy, AFK, scoreboard, and WeaponShop commands
+
+- `/afk` toggles AFK mode. An administrator sets the destination with `/afk set`. Players earn **1 coin after each full minute** in AFK mode.
+- `/clear` clears your inventory, armor, offhand, and cursor. `/clear <player>` clears an online player's inventory (permission required).
+- `/weaponshop` opens the villager-trade-style coin shop. Admins can manage offers:
+  - `/weaponshop add <id> <material> <amount> <price> [display name]`
+  - `/weaponshop edit <id> <price>`
+  - `/weaponshop edit <id> <material> <amount> <price> [display name]`
+  - `/weaponshop remove <id>`
+  - `/weaponshop list` and `/weaponshop reload`
+- `/ucboard` edits the sidebar scoreboard. Use `/ucboard help` for commands. Scoreboard lines support `%player%`, `%coins%`, `%kills%`, `%deaths%`, `%online%`, and `%world%`.
+- Player kills pay the configured 5 coins. Kill Event first place pays 100 coins; the other placements remain configurable in `events.yml`.
+- The regular `/shop` continues to use Uprising coins. Both shops check inventory capacity before charging.
+
+WeaponShop offers are stored in `plugins/UprisingCore/weaponshop.yml`; scoreboard settings are stored in `plugins/UprisingCore/scoreboard.yml`.

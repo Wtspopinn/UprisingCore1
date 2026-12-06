@@ -7,6 +7,7 @@ import com.uprisingmc.core.kits.KitsGUI;
 import com.uprisingmc.core.punishment.PunishmentsGUI;
 import com.uprisingmc.core.screenshare.ScreenShareGUI;
 import com.uprisingmc.core.shop.ShopGUI;
+import com.uprisingmc.core.weaponshop.WeaponShopGUI;
 import com.uprisingmc.core.events.EventsGUI;
 import com.uprisingmc.core.gui.ConfirmGUI;
 import org.bukkit.entity.Player;
@@ -42,6 +43,13 @@ public class GUIListener implements Listener {
             if (event.getClickedInventory() == topInv) {
                 gui.handleClick(event);
             }
+            return;
+        }
+
+        // === WeaponShop GUI ===
+        if (holder instanceof WeaponShopGUI gui) {
+            event.setCancelled(true);
+            if (event.getClickedInventory() == topInv) gui.handleClick(event);
             return;
         }
 
@@ -115,6 +123,7 @@ public class GUIListener implements Listener {
 
         // Cancel dragging in all our GUIs (except kit contents editor)
         if (holder instanceof ShopGUI
+            || holder instanceof WeaponShopGUI
             || holder instanceof KitsGUI
             || holder instanceof KitsEditorGUI
             || holder instanceof ConfirmGUI

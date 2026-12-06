@@ -209,10 +209,17 @@ public class PunishmentManager {
     public List<Punishment> getActiveBans() {
         List<Punishment> result = new ArrayList<>();
         for (List<Punishment> list : punishments.values()) {
-            for (Punishment p : list) {
-                if (p.isActiveBan()) result.add(p);
-            }
+            for (Punishment p : list) if (p.isActiveBan()) result.add(p);
         }
+        result.sort(Comparator.comparingLong(Punishment::getIssuedAt).reversed());
+        return result;
+    }
+
+    /** All punishment records, including expired, revoked, and kick records. */
+    public List<Punishment> getAllPunishments() {
+        List<Punishment> result = new ArrayList<>();
+        for (List<Punishment> list : punishments.values()) result.addAll(list);
+        result.sort(Comparator.comparingLong(Punishment::getIssuedAt).reversed());
         return result;
     }
 

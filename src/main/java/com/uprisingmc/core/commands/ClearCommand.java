@@ -6,6 +6,8 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.Material;
+import org.bukkit.inventory.ItemStack;
 
 public final class ClearCommand implements CommandExecutor {
     @Override public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
@@ -19,8 +21,8 @@ public final class ClearCommand implements CommandExecutor {
             if (target == null) { MessageUtil.send(sender, "<red>That player is not online."); return true; }
         }
         target.getInventory().clear();
-        target.getInventory().setArmorContents(null);
-        target.getInventory().setExtraContents(null);
+        target.getInventory().setArmorContents(new ItemStack[4]);
+        target.getInventory().setItemInOffHand(new ItemStack(Material.AIR));
         target.setItemOnCursor(null);
         MessageUtil.send(target, "<green>Your inventory has been cleared.");
         if (sender != target) MessageUtil.send(sender, "<green>Cleared <yellow>" + target.getName() + "<green>'s inventory.");
