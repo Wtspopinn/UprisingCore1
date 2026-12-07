@@ -60,6 +60,10 @@ public final class AfkManager {
             MessageUtil.send(player, "<green>You are no longer AFK.");
             return false;
         }
+        if (plugin.getCombatManager() != null && plugin.getCombatManager().isTagged(player)) {
+            MessageUtil.send(player, "<red>You cannot go AFK while in combat.");
+            return false;
+        }
         if (!hasAfkLocation()) {
             MessageUtil.send(player, "<red>AFK location is not configured. Ask an admin to use /afk set.");
             return false;
@@ -69,9 +73,14 @@ public final class AfkManager {
             MessageUtil.send(player, "<red>The configured AFK world is unavailable.");
             return false;
         }
-        returnLocations.put(player.getUniqueId(), player.getLocation().clone());
+        Location returnLocation = player.getLocation().clone();
+        // Only mark the player AFK after the destination teleport succeeds.
+        if (!player.teleport(destination)) {
+            MessageUtil.send(player, "<red>Could not teleport you to the AFK location. Try again or ask an admin to reset it.");
+            return false;
+        }
+        returnLocations.put(player.getUniqueId(), returnLocation);
         nextRewardAt.put(player.getUniqueId(), System.currentTimeMillis() + 60_000L);
-        player.teleport(destination);
         MessageUtil.send(player, "<green>You are now AFK. You earn <yellow>1 coin <green>per minute.");
         return true;
     }
@@ -103,8 +112,9 @@ public final class AfkManager {
                 Player player = Bukkit.getPlayer(uuid);
                 Long rewardAt = nextRewardAt.get(uuid);
                 if (player != null && player.isOnline() && rewardAt != null && now >= rewardAt) {
-                    plugin.getEconomyManager().depositRaw(uuid, 1.0);
+                    plugin.getEconomyManager().depositRaw(uuid, 1.0, com.uprisingmc.core.features.TxType.AFK_REWARD, "AFK minute");
                     nextRewardAt.put(uuid, rewardAt + 60_000L);
+                    if (plugin.getProgressManager() != null) plugin.getProgressManager().add(uuid, com.uprisingmc.core.features.Stat.AFK_MINUTES, 1);
                     MessageUtil.send(player, "<green>+<yellow>1 coin <gray>for staying AFK.");
                 }
             }

@@ -137,6 +137,43 @@ public class UprisingPlaceholders extends PlaceholderExpansion {
                 return String.valueOf(plugin.getEconomyManager().isDoubleCoins());
             }
 
+            // ==================== Gameplay systems ====================
+            case "title" -> {
+                if (player == null || plugin.getFeatureStore() == null) return "";
+                var t = plugin.getTitleManager().get(plugin.getFeatureStore().get(player.getUniqueId()).selectedTitle);
+                return t == null ? "" : t.display();
+            }
+            case "clan" -> {
+                if (player == null || plugin.getClanManager() == null) return "";
+                var c = plugin.getClanManager().clanOf(player.getUniqueId());
+                return c == null ? "" : c.name;
+            }
+            case "clan_tag" -> {
+                if (player == null || plugin.getClanManager() == null) return "";
+                var c = plugin.getClanManager().clanOf(player.getUniqueId());
+                return c == null ? "" : c.tag;
+            }
+            case "bounty" -> {
+                if (player == null || plugin.getBountyManager() == null) return "0";
+                return String.valueOf((long) plugin.getBountyManager().get(player.getUniqueId()));
+            }
+            case "pass_tier" -> {
+                if (player == null || plugin.getPassManager() == null) return "0";
+                return String.valueOf(plugin.getPassManager().getTier(player.getUniqueId()));
+            }
+            case "pass_xp" -> {
+                if (player == null || plugin.getFeatureStore() == null) return "0";
+                return String.valueOf(plugin.getFeatureStore().get(player.getUniqueId()).passXp);
+            }
+            case "achievements" -> {
+                if (player == null || plugin.getFeatureStore() == null) return "0";
+                return String.valueOf(plugin.getFeatureStore().get(player.getUniqueId()).achievements.size());
+            }
+            case "daily_streak" -> {
+                if (player == null || plugin.getFeatureStore() == null) return "0";
+                return String.valueOf(plugin.getFeatureStore().get(player.getUniqueId()).dailyStreak);
+            }
+
             // ==================== Server Stats ====================
             case "online_players" -> {
                 return String.valueOf(org.bukkit.Bukkit.getOnlinePlayers().size());

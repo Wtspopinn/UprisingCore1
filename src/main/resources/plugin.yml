@@ -19,6 +19,7 @@ commands:
   afk:
     description: Toggle AFK mode or set the AFK destination
     usage: /afk [set]
+    aliases: [ucafk, uafk]
     permission: uprisingcore.afk
 
   clear:
@@ -109,7 +110,180 @@ commands:
     aliases: [ sc ]
     permission: uprisingcore.staffchat
 
+  pay:
+    description: Transfer coins to another online player
+    usage: /pay <player> <amount>
+    permission: uprisingcore.pay
+
+  bounty:
+    description: Place a coin bounty on a player, list or check bounties
+    usage: /bounty <player> <amount> | /bounty list | /bounty check <player>
+    permission: uprisingcore.bounty
+
+  daily:
+    description: Claim your daily coin reward
+    usage: /daily
+    permission: uprisingcore.daily
+
+  report:
+    description: Submit a player report for staff review
+    usage: /report <player> <reason>
+    permission: uprisingcore.report
+
+  profile:
+    description: View a player's profile
+    usage: /profile [player]
+    permission: uprisingcore.profile
+
+  leaderboard:
+    description: View server leaderboards (GUI or chat)
+    usage: /leaderboard [coins|kills|killstreak|playtime|pass|bounty|clans]
+    permission: uprisingcore.leaderboard
+
+  ucadmin:
+    description: Open the UprisingCore admin panel
+    usage: /ucadmin
+    permission: uprisingcore.admin
+
+  broadcast:
+    description: Broadcast a server announcement
+    usage: /broadcast <message>
+    permission: uprisingcore.broadcast
+
+  maintenance:
+    description: Toggle server maintenance mode
+    usage: /maintenance <on|off>
+    permission: uprisingcore.maintenance
+
+  warn:
+    description: Record a persistent player warning
+    usage: /warn <player> <reason>
+    permission: uprisingcore.warn
+
+  staffnote:
+    description: Add an internal staff note to a player
+    usage: /staffnote <player> <note>
+    permission: uprisingcore.staff.notes
+
+  audit:
+    description: View recent administrative audit entries
+    usage: /audit
+    permission: uprisingcore.audit
+
+  staffapply:
+    description: Submit a staff application
+    usage: /staffapply <message>
+    permission: uprisingcore.staffapply
+
+  # ---- Player gameplay systems ----
+  crate:
+    description: Crates - preview, list keys, admin set/remove/give
+    usage: /crate <list|preview|keys|give|giveall|set|remove|reload>
+    aliases: [ crates ]
+    permission: uprisingcore.crate.use
+  vault:
+    description: Open your player vaults
+    usage: /vault [number]
+    aliases: [ pv, playervault ]
+    permission: uprisingcore.vault.use
+  trade:
+    description: Securely trade items and coins with another player
+    usage: /trade <player> | accept | deny | cancel
+    permission: uprisingcore.trade
+  clan:
+    description: Clan management
+    usage: /clan <create|invite|accept|deny|leave|kick|promote|demote|transfer|disband|info|list|top|chat|ff|deposit|withdraw>
+    aliases: [ clans ]
+    permission: uprisingcore.clan
+  cc:
+    description: Send a message to your clan
+    usage: /cc <message>
+    permission: uprisingcore.clan
+  titles:
+    description: Choose or buy a custom title
+    usage: /titles [select <id>|clear]
+    permission: uprisingcore.titles
+  killeffects:
+    description: Choose or buy a kill effect
+    usage: /killeffects
+    aliases: [ ke ]
+    permission: uprisingcore.killeffects
+  achievements:
+    description: View your achievements
+    usage: /achievements
+    aliases: [ ach ]
+    permission: uprisingcore.achievements
+  missions:
+    description: View and claim daily, weekly and season missions
+    usage: /missions [daily|weekly|season]
+    permission: uprisingcore.missions
+  pass:
+    description: Seasonal Pass (admin tools under /pass admin)
+    usage: /pass | /pass admin <addxp|setxp|settier|info|reset|ectier|reload>
+    aliases: [ seasonpass, season ]
+    permission: uprisingcore.pass
+  coinhistory:
+    description: View your coin transaction history
+    usage: /coinhistory [player]
+    aliases: [ transactions, txhistory ]
+    permission: uprisingcore.transactions
+  claimitems:
+    description: Claim items that were saved because your inventory was full
+    usage: /claimitems
+    permission: uprisingcore.use
+
 permissions:
+  uprisingcore.admin:
+    description: Access to the UprisingCore admin panel
+    default: op
+  uprisingcore.broadcast:
+    description: Broadcast server announcements
+    default: op
+  uprisingcore.maintenance:
+    description: Toggle maintenance mode
+    default: op
+  uprisingcore.maintenance.bypass:
+    description: Join while maintenance mode is enabled
+    default: op
+  uprisingcore.warn:
+    description: Issue player warnings
+    default: op
+  uprisingcore.staff.notes:
+    description: Create internal staff notes
+    default: op
+  uprisingcore.audit:
+    description: View administrative audit logs
+    default: op
+  uprisingcore.applications:
+    description: Review staff applications
+    default: op
+  uprisingcore.chatfilter.bypass:
+    description: Bypass the chat filter
+    default: op
+  uprisingcore.staffapply:
+    description: Submit a staff application
+    default: true
+  uprisingcore.pay:
+    description: Transfer coins to players
+    default: true
+  uprisingcore.bounty:
+    description: Place player bounties
+    default: true
+  uprisingcore.daily:
+    description: Claim daily rewards
+    default: true
+  uprisingcore.report:
+    description: Submit player reports
+    default: true
+  uprisingcore.report.review:
+    description: Receive report notifications
+    default: op
+  uprisingcore.profile:
+    description: View player profiles
+    default: true
+  uprisingcore.leaderboard:
+    description: View leaderboards
+    default: true
   # --- User permissions ---
   uprisingcore.use:
     description: Access to basic /uprisingcore commands
@@ -245,9 +419,6 @@ permissions:
     default: op
 
   # --- Admin permissions ---
-  uprisingcore.admin:
-    description: Full administrative access
-    default: op
   uprisingcore.reload:
     description: Reload plugin configuration
     default: op
@@ -257,6 +428,98 @@ permissions:
   uprisingcore.bypass.combat:
     description: Bypass combat tag
     default: op
+
+  # ---- Player gameplay systems ----
+  uprisingcore.crate.use:
+    description: Open and preview crates
+    default: true
+  uprisingcore.crate.admin:
+    description: Place/remove crates and reload crate config
+    default: op
+  uprisingcore.crate.admin.give:
+    description: Give crate keys
+    default: op
+  uprisingcore.vault.use:
+    description: Use player vaults
+    default: true
+  uprisingcore.vault.admin:
+    description: Open other players' vaults
+    default: op
+  uprisingcore.trade:
+    description: Trade with other players
+    default: true
+  uprisingcore.clan:
+    description: Use clans
+    default: true
+  uprisingcore.clan.admin:
+    description: Disband any clan
+    default: op
+  uprisingcore.titles:
+    description: Use custom titles
+    default: true
+  uprisingcore.titles.admin:
+    description: Give or take titles
+    default: op
+  uprisingcore.killeffects:
+    description: Use kill effects
+    default: true
+  uprisingcore.killeffects.admin:
+    description: Give or take kill effects
+    default: op
+  uprisingcore.achievements:
+    description: View achievements
+    default: true
+  uprisingcore.missions:
+    description: Use missions
+    default: true
+  uprisingcore.pass:
+    description: Use the seasonal pass
+    default: true
+  uprisingcore.pass.premium:
+    description: Premium seasonal pass track (grant with your permissions plugin)
+    default: false
+  uprisingcore.pass.admin:
+    description: Season pass admin commands (XP, tiers, Ender Chest tier)
+    default: op
+  uprisingcore.pass.enderchest.bypass:
+    description: Open Ender Chests without the pass unlock (emergency use only)
+    default: false
+  uprisingcore.transactions:
+    description: View own coin transaction history
+    default: true
+  uprisingcore.transactions.others:
+    description: View other players' transaction history
+    default: op
+  uprisingcore.vault.2:
+    description: Grants 2 player vaults
+    default: false
+  uprisingcore.vault.3:
+    description: Grants 3 player vaults
+    default: false
+  uprisingcore.vault.4:
+    description: Grants 4 player vaults
+    default: false
+  uprisingcore.vault.5:
+    description: Grants 5 player vaults
+    default: false
+  uprisingcore.vault.6:
+    description: Grants 6 player vaults
+    default: false
+  uprisingcore.vault.7:
+    description: Grants 7 player vaults
+    default: false
+  uprisingcore.vault.8:
+    description: Grants 8 player vaults
+    default: false
+  uprisingcore.vault.9:
+    description: Grants 9 player vaults
+    default: false
+  uprisingcore.vault.10:
+    description: Grants 10 player vaults
+    default: false
+  uprisingcore.vault.1:
+    description: Grants 1 player vault
+    default: false
 
   # --- Wildcard ---
   uprisingcore.*:
@@ -306,3 +569,28 @@ permissions:
       uprisingcore.reload: true
       uprisingcore.bypass.pvp: true
       uprisingcore.bypass.combat: true
+      uprisingcore.crate.use: true
+      uprisingcore.crate.admin: true
+      uprisingcore.crate.admin.give: true
+      uprisingcore.vault.use: true
+      uprisingcore.vault.admin: true
+      uprisingcore.trade: true
+      uprisingcore.clan: true
+      uprisingcore.clan.admin: true
+      uprisingcore.titles: true
+      uprisingcore.titles.admin: true
+      uprisingcore.killeffects: true
+      uprisingcore.killeffects.admin: true
+      uprisingcore.achievements: true
+      uprisingcore.missions: true
+      uprisingcore.pass: true
+      uprisingcore.pass.premium: true
+      uprisingcore.pass.admin: true
+      uprisingcore.transactions: true
+      uprisingcore.transactions.others: true
+      uprisingcore.pay: true
+      uprisingcore.bounty: true
+      uprisingcore.daily: true
+      uprisingcore.report: true
+      uprisingcore.profile: true
+      uprisingcore.leaderboard: true

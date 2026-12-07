@@ -1,0 +1,24 @@
+# UprisingCore - Achievements
+# =========================================================
+# Each achievement unlocks when `stat` reaches `amount` (stat names: see missions.yml header).
+# hidden: true   -> shown as ??? until unlocked.   broadcast: true -> announced to the server.
+# reward: coins, xp, key, title, kill-effect, vault-slots, items, commands (see gameplay.yml)
+# Titles/effects used as rewards must exist in titles.yml / killeffects.yml.
+
+achievements:
+  first_blood:  { name: "<red>First Blood", description: "Eliminate your first player", icon: IRON_SWORD, stat: KILLS, amount: 1, reward: { coins: 50, xp: 25 } }
+  slayer_100:   { name: "<red>Slayer", description: "Eliminate 100 players", icon: DIAMOND_SWORD, stat: KILLS, amount: 100, reward: { coins: 1000, title: slayer } }
+  slayer_500:   { name: "<dark_red>Executioner", description: "Eliminate 500 players", icon: NETHERITE_SWORD, stat: KILLS, amount: 500, broadcast: true, reward: { coins: 5000, kill-effect: lightning } }
+  streak_10:    { name: "<gold>Unstoppable", description: "Reach a 10 killstreak", icon: BLAZE_POWDER, stat: BEST_KILLSTREAK, amount: 10, reward: { coins: 500, key: common } }
+  streak_25:    { name: "<gold>Legend", description: "Reach a 25 killstreak", icon: NETHER_STAR, stat: BEST_KILLSTREAK, amount: 25, broadcast: true, reward: { coins: 2500, key: rare } }
+  rich:         { name: "<yellow>Coin Hoarder", description: "Earn 10,000 coins", icon: GOLD_INGOT, stat: COINS_EARNED, amount: 10000, reward: { xp: 100 } }
+  crates_25:    { name: "<light_purple>Crate Addict", description: "Open 25 crates", icon: CHEST, stat: CRATES_OPENED, amount: 25, reward: { coins: 500, title: lucky } }
+  daily_7:      { name: "<green>Regular", description: "Claim 7 daily rewards", icon: CLOCK, stat: DAILY_CLAIMS, amount: 7, reward: { coins: 300 } }
+  streak_daily_14: { name: "<green>Devoted", description: "Reach a 14 day daily streak", icon: PAPER, stat: BEST_DAILY_STREAK, amount: 14, reward: { coins: 1500, key: rare } }
+  bounty_1:     { name: "<red>Bounty Hunter", description: "Collect a bounty", icon: SKELETON_SKULL, stat: BOUNTIES_CLAIMED, amount: 1, reward: { coins: 250 } }
+  trader_5:     { name: "<aqua>Merchant", description: "Complete 5 trades", icon: EMERALD, stat: TRADES_COMPLETED, amount: 5, reward: { coins: 400 } }
+  clan_member:  { name: "<dark_aqua>United", description: "Join or create a clan", icon: WHITE_BANNER, stat: CLANS_JOINED, amount: 1, reward: { coins: 200 } }
+  missions_20:  { name: "<green>Mission Runner", description: "Complete 20 missions", icon: WRITABLE_BOOK, stat: MISSIONS_COMPLETED, amount: 20, reward: { coins: 800, xp: 200 } }
+  pass_10:      { name: "<aqua>Pass Pioneer", description: "Reach season pass tier 10", icon: ENDER_CHEST, stat: PASS_TIER, amount: 10, reward: { coins: 500 } }
+  pass_max:     { name: "<gold>Pass Master", description: "Reach season pass tier 30", icon: NETHER_STAR, stat: PASS_TIER, amount: 30, hidden: true, broadcast: true, reward: { coins: 5000, title: champion } }
+  playtime_10h: { name: "<aqua>Veteran", description: "Play for 10 hours", icon: CLOCK, stat: PLAY_MINUTES, amount: 600, reward: { coins: 1000 } }

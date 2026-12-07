@@ -85,6 +85,7 @@ public class ShopManager {
                 cfg.set(iBase + ".name", si.getDisplayName());
                 cfg.set(iBase + ".lore", si.getLore());
                 cfg.set(iBase + ".enabled", si.isEnabled());
+                if (si.getCrateKey() != null) cfg.set(iBase + ".crate-key", si.getCrateKey());
             }
         }
         plugin.getConfigManager().saveShop();
@@ -128,6 +129,7 @@ public class ShopManager {
         si.setLore(s.getStringList("lore"));
         si.setEnabled(s.getBoolean("enabled", true));
         si.setCustomModelData(s.getInt("custom-model-data", 0));
+        si.setCrateKey(s.getString("crate-key", null));
 
         ConfigurationSection enchSection = s.getConfigurationSection("enchantments");
         if (enchSection != null) {

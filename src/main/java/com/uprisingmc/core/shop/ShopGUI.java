@@ -214,12 +214,13 @@ public class ShopGUI implements InventoryHolder {
                         new ShopGUI(plugin, p, mode, page).open();
                         return;
                     }
-                    if (!plugin.getEconomyManager().withdraw(p.getUniqueId(), si.getPrice())) {
+                    if (!plugin.getEconomyManager().withdraw(p.getUniqueId(), si.getPrice(), si.getCrateKey() != null ? com.uprisingmc.core.features.TxType.KEY_PURCHASE : com.uprisingmc.core.features.TxType.SHOP_PURCHASE, si.getMaterial().name())) {
                         MessageUtil.send(p, plugin.getConfigManager().getMessage("shop.cannot-afford"));
                         new ShopGUI(plugin, p, mode, page).open();
                         return;
                     }
                     p.getInventory().addItem(purchase);
+                    if (plugin.getProgressManager() != null) plugin.getProgressManager().add(p.getUniqueId(), si.getCrateKey() != null ? com.uprisingmc.core.features.Stat.KEYS_BOUGHT : com.uprisingmc.core.features.Stat.SHOP_PURCHASES, 1);
                     MessageUtil.send(p, plugin.getConfigManager().getMessage("shop.purchased",
                         "{item}", si.getMaterial().name().replace("_", " "),
                         "{amount}", String.valueOf(si.getAmount()),

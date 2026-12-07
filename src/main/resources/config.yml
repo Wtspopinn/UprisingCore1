@@ -59,3 +59,7 @@ motd:
   enabled: false
   line1: "<gold>🎄 UprisingCore SMP <red>🎄"
   line2: "<gray>Competitive Survival Multiplayer"
+
+# --- Added player features ---
+features:
+  daily-reward: 100

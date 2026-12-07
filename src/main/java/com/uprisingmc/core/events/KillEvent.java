@@ -86,7 +86,7 @@ public class KillEvent extends CoreEvent {
             String name = nameCache.getOrDefault(uuid, "Unknown");
             double reward = rewards[i];
 
-            plugin.getEconomyManager().depositRaw(uuid, reward);
+            plugin.getEconomyManager().depositRaw(uuid, reward, com.uprisingmc.core.features.TxType.EVENT_REWARD, "Kill Event");
 
             broadcast("<gold>" + places[i] + " <white>" + name
                 + " <gray>- <red>" + kills + " kills <gray>| <gold>+"

@@ -24,6 +24,8 @@ public class ShopItem {
     private Map<Enchantment, Integer> enchantments;
     private int customModelData;
     private boolean enabled;
+    /** When non-null this entry sells a physical crate key for the given crate id (see CrateManager). */
+    private String crateKey;
 
     public ShopItem(String id, String category, Material material, int amount, double price) {
         this.id = id;
@@ -40,6 +42,10 @@ public class ShopItem {
 
     /** Build the actual ItemStack for this shop item */
     public ItemStack buildItemStack() {
+        if (crateKey != null && com.uprisingmc.core.UprisingCore.getInstance().getCrateManager() != null) {
+            ItemStack key = com.uprisingmc.core.UprisingCore.getInstance().getCrateManager().createKey(crateKey, amount);
+            if (key != null) return key;
+        }
         ItemStack item = new ItemStack(material, amount);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
@@ -91,6 +97,9 @@ public class ShopItem {
 
     public int getCustomModelData() { return customModelData; }
     public void setCustomModelData(int data) { this.customModelData = data; }
+
+    public String getCrateKey() { return crateKey; }
+    public void setCrateKey(String crateKey) { this.crateKey = (crateKey == null || crateKey.isBlank()) ? null : crateKey; }
 
     public boolean isEnabled() { return enabled; }
     public void setEnabled(boolean enabled) { this.enabled = enabled; }

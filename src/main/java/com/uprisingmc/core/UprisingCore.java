@@ -9,6 +9,7 @@ import com.uprisingmc.core.economy.CoinsEconomy;
 import com.uprisingmc.core.economy.EconomyManager;
 import com.uprisingmc.core.events.EventManager;
 import com.uprisingmc.core.events.EventScheduler;
+import com.uprisingmc.core.features.CoreFeatures;
 import com.uprisingmc.core.gui.GUIListener;
 import com.uprisingmc.core.killstreak.KillstreakManager;
 import com.uprisingmc.core.kits.KitsCommand;
@@ -28,6 +29,8 @@ import com.uprisingmc.core.weaponshop.WeaponShopManager;
 import com.uprisingmc.core.weaponshop.WeaponShopCommand;
 import com.uprisingmc.core.staff.CombatManager;
 import com.uprisingmc.core.staff.StaffManager;
+import com.uprisingmc.core.staff.AdminManager;
+import com.uprisingmc.core.features.*;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -52,6 +55,26 @@ public class UprisingCore extends JavaPlugin {
     private AfkManager afkManager;
     private ScoreboardManager scoreboardManager;
     private WeaponShopManager weaponShopManager;
+
+    // Player gameplay systems (package com.uprisingmc.core.features)
+    private GameplayConfig gameplayConfig;
+    private AsyncIO asyncIO;
+    private FeatureStore featureStore;
+    private LedgerManager ledgerManager;
+    private RewardService rewardService;
+    private ProgressManager progressManager;
+    private PassManager passManager;
+    private MissionManager missionManager;
+    private AchievementManager achievementManager;
+    private CrateManager crateManager;
+    private BountyManager bountyManager;
+    private DailyManager dailyManager;
+    private LeaderboardManager leaderboardManager;
+    private ClanManager clanManager;
+    private TitleManager titleManager;
+    private KillEffectManager killEffectManager;
+    private VaultManager vaultManager;
+    private TradeManager tradeManager;
 
     @Override
     public void onEnable() {
@@ -98,11 +121,19 @@ public class UprisingCore extends JavaPlugin {
         staffManager = new StaffManager(this);
         combatManager = new CombatManager(this);
 
+        // 12. Player gameplay systems (profiles, crates, pass, clans, trading, ...)
+        initGameplaySystems();
+
         // Register Vault economy service
         setupVaultEconomy();
 
         // Register all event listeners
         registerListeners();
+
+        // Register persistent player features and their commands (reports + admin panel)
+        new CoreFeatures(this).register();
+        new AdminManager(this).register();
+        registerGameplayCommands();
 
         // Register all commands
         registerCommands();
@@ -129,6 +160,13 @@ public class UprisingCore extends JavaPlugin {
         }
 
         if (afkManager != null) afkManager.shutdown();
+
+        // Gameplay systems: return trade escrow, save vaults and all player data, then finish queued disk writes
+        if (tradeManager != null) tradeManager.shutdown();
+        if (vaultManager != null) vaultManager.shutdown();
+        if (featureStore != null) featureStore.shutdown();
+        if (ledgerManager != null) ledgerManager.shutdown();
+        if (asyncIO != null) asyncIO.shutdown();
 
         // Stop event scheduler
         if (eventScheduler != null) {
@@ -160,6 +198,65 @@ public class UprisingCore extends JavaPlugin {
         }
     }
 
+    private void initGameplaySystems() {
+        gameplayConfig = new GameplayConfig(this);
+        asyncIO = new AsyncIO(getLogger());
+        featureStore = new FeatureStore(this, asyncIO);
+        ledgerManager = new LedgerManager(this, asyncIO);
+        economyManager.setLedger(ledgerManager);
+        rewardService = new RewardService(this);
+        progressManager = new ProgressManager(this);
+        ledgerManager.setProgress(progressManager);
+        passManager = new PassManager(this);
+        missionManager = new MissionManager(this);
+        achievementManager = new AchievementManager(this);
+        crateManager = new CrateManager(this);
+        bountyManager = new BountyManager(this);
+        dailyManager = new DailyManager(this);
+        clanManager = new ClanManager(this);
+        leaderboardManager = new LeaderboardManager(this);
+        titleManager = new TitleManager(this);
+        killEffectManager = new KillEffectManager(this);
+        vaultManager = new VaultManager(this);
+        tradeManager = new TradeManager(this);
+    }
+
+    private void registerGameplayCommands() {
+        bind("pay", new PayCommand(this));
+        bind("bounty", bountyManager);
+        bind("daily", dailyManager);
+        bind("profile", new ProfileManager(this));
+        bind("leaderboard", leaderboardManager);
+        bind("crate", crateManager);
+        bind("vault", vaultManager);
+        bind("trade", tradeManager);
+        ClanManager clans = clanManager;
+        bind("clan", clans);
+        bind("cc", clans.chatCommand());
+        bind("titles", titleManager);
+        bind("killeffects", killEffectManager);
+        bind("achievements", achievementManager);
+        bind("missions", missionManager);
+        bind("pass", passManager);
+        bind("coinhistory", new TransactionsCommand(this));
+        bind("claimitems", new GameplayListener(this));
+    }
+
+    private void bind(String name, org.bukkit.command.CommandExecutor executor) {
+        org.bukkit.command.PluginCommand cmd = getCommand(name);
+        if (cmd == null) { getLogger().warning("Command '" + name + "' is missing from plugin.yml"); return; }
+        cmd.setExecutor(executor);
+        if (executor instanceof org.bukkit.command.TabCompleter tc) cmd.setTabCompleter(tc);
+    }
+
+    /** Resolve a player name to a UUID (online first, then the server's name cache). Null if the player never joined. */
+    public java.util.UUID findPlayerUuid(String name) {
+        org.bukkit.entity.Player online = getServer().getPlayerExact(name);
+        if (online != null) return online.getUniqueId();
+        org.bukkit.OfflinePlayer off = getServer().getOfflinePlayerIfCached(name);
+        return off == null ? null : off.getUniqueId();
+    }
+
     private void registerListeners() {
         var pm = getServer().getPluginManager();
         pm.registerEvents(new PlayerListener(this), this);
@@ -170,6 +267,19 @@ public class UprisingCore extends JavaPlugin {
         pm.registerEvents(staffManager, this);
         pm.registerEvents(eventManager, this);
         pm.registerEvents(scoreboardManager, this);
+
+        // Gameplay systems
+        pm.registerEvents(new FeatureGuiListener(), this);
+        pm.registerEvents(new GameplayListener(this), this);
+        pm.registerEvents(new CombatRestrictions(this), this);
+        pm.registerEvents(passManager, this);
+        pm.registerEvents(crateManager, this);
+        pm.registerEvents(bountyManager, this);
+        pm.registerEvents(clanManager, this);
+        pm.registerEvents(titleManager, this);
+        pm.registerEvents(killEffectManager, this);
+        pm.registerEvents(vaultManager, this);
+        pm.registerEvents(tradeManager, this);
     }
 
     private void registerCommands() {
@@ -243,6 +353,11 @@ public class UprisingCore extends JavaPlugin {
         shopManager.reload();
         punishmentManager.reload();
         if (weaponShopManager != null) weaponShopManager.load();
+        if (gameplayConfig != null) {
+            gameplayConfig.reload();
+            passManager.load(); missionManager.load(); achievementManager.load(); crateManager.load();
+            titleManager.load(); killEffectManager.load();
+        }
         if (scoreboardManager != null) { scoreboardManager.load(); scoreboardManager.updateAll(); }
         getLogger().info("[UprisingCore] Configuration reloaded!");
     }
@@ -265,4 +380,23 @@ public class UprisingCore extends JavaPlugin {
     public AfkManager getAfkManager() { return afkManager; }
     public ScoreboardManager getScoreboardManager() { return scoreboardManager; }
     public WeaponShopManager getWeaponShopManager() { return weaponShopManager; }
+
+    public GameplayConfig getGameplayConfig() { return gameplayConfig; }
+    public AsyncIO getAsyncIO() { return asyncIO; }
+    public FeatureStore getFeatureStore() { return featureStore; }
+    public LedgerManager getLedgerManager() { return ledgerManager; }
+    public RewardService getRewardService() { return rewardService; }
+    public ProgressManager getProgressManager() { return progressManager; }
+    public PassManager getPassManager() { return passManager; }
+    public MissionManager getMissionManager() { return missionManager; }
+    public AchievementManager getAchievementManager() { return achievementManager; }
+    public CrateManager getCrateManager() { return crateManager; }
+    public BountyManager getBountyManager() { return bountyManager; }
+    public DailyManager getDailyManager() { return dailyManager; }
+    public LeaderboardManager getLeaderboardManager() { return leaderboardManager; }
+    public ClanManager getClanManager() { return clanManager; }
+    public TitleManager getTitleManager() { return titleManager; }
+    public KillEffectManager getKillEffectManager() { return killEffectManager; }
+    public VaultManager getVaultManager() { return vaultManager; }
+    public TradeManager getTradeManager() { return tradeManager; }
 }

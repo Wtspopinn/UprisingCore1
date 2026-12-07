@@ -51,11 +51,25 @@ public class EconomyManager {
 
     // ==================== Coin Transactions ====================
 
+    /** Transaction history sink (set by the gameplay systems; may be null before they start). */
+    private com.uprisingmc.core.features.LedgerManager ledger;
+
+    public void setLedger(com.uprisingmc.core.features.LedgerManager ledger) { this.ledger = ledger; }
+
+    private void log(UUID uuid, com.uprisingmc.core.features.TxType type, double signed, PlayerData data, String detail) {
+        if (ledger != null && data != null) ledger.record(uuid, type, signed, data.getCoins(), detail);
+    }
+
     /**
      * Deposit coins, applying the active multiplier.
      * Use this for kill rewards, event rewards, etc.
      */
     public void deposit(UUID uuid, double amount) {
+        deposit(uuid, amount, com.uprisingmc.core.features.TxType.OTHER_IN, "");
+    }
+
+    /** Deposit with the active multiplier and record the reason in the transaction history. */
+    public void deposit(UUID uuid, double amount, com.uprisingmc.core.features.TxType type, String detail) {
         double actual = Math.floor(amount * coinMultiplier);
         if (actual <= 0) return;
         PlayerData data = pdm.getPlayerData(uuid);
@@ -65,6 +79,7 @@ public class EconomyManager {
         if (data != null) {
             data.addCoins(actual);
             pdm.markDirty(uuid);
+            log(uuid, type, actual, data, detail);
         }
     }
 
@@ -73,12 +88,18 @@ public class EconomyManager {
      * Use for admin commands and fixed rewards.
      */
     public void depositRaw(UUID uuid, double amount) {
+        depositRaw(uuid, amount, com.uprisingmc.core.features.TxType.OTHER_IN, "");
+    }
+
+    /** Deposit without multiplier and record the reason in the transaction history. */
+    public void depositRaw(UUID uuid, double amount, com.uprisingmc.core.features.TxType type, String detail) {
         if (amount <= 0) return;
         PlayerData data = pdm.getPlayerData(uuid);
         if (data == null) data = pdm.getOrLoadOffline(Bukkit.getOfflinePlayer(uuid));
         if (data != null) {
             data.addCoins(amount);
             pdm.markDirty(uuid);
+            log(uuid, type, amount, data, detail);
         }
     }
 
@@ -86,6 +107,11 @@ public class EconomyManager {
      * Withdraw coins. Returns false if insufficient funds.
      */
     public boolean withdraw(UUID uuid, double amount) {
+        return withdraw(uuid, amount, com.uprisingmc.core.features.TxType.OTHER_OUT, "");
+    }
+
+    /** Withdraw and record the reason in the transaction history. Returns false if insufficient funds. */
+    public boolean withdraw(UUID uuid, double amount, com.uprisingmc.core.features.TxType type, String detail) {
         if (amount <= 0) return true;
         PlayerData data = pdm.getPlayerData(uuid);
         if (data == null) data = pdm.getOrLoadOffline(Bukkit.getOfflinePlayer(uuid));
@@ -93,6 +119,7 @@ public class EconomyManager {
         if (!data.hasCoins(amount)) return false;
         data.removeCoins(amount);
         pdm.markDirty(uuid);
+        log(uuid, type, -amount, data, detail);
         return true;
     }
 
@@ -107,8 +134,10 @@ public class EconomyManager {
         PlayerData data = pdm.getPlayerData(uuid);
         if (data == null) data = pdm.getOrLoadOffline(Bukkit.getOfflinePlayer(uuid));
         if (data != null) {
+            double before = data.getCoins();
             data.setCoins(Math.max(0, amount));
             pdm.markDirty(uuid);
+            log(uuid, com.uprisingmc.core.features.TxType.ADMIN_SET, data.getCoins() - before, data, "Balance set by admin");
         }
     }
 

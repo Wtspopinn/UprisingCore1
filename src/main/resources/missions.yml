@@ -1,0 +1,40 @@
+# UprisingCore - Missions
+# =========================================================
+# daily:  N random missions per player, re-rolled every day      (settings.daily-count)
+# weekly: N random missions per player, re-rolled every week     (settings.weekly-count)
+# season: ALL listed missions are active for the whole pass season; their rewards are usually pass XP.
+#
+# stat names (see Stat.java): KILLS, DEATHS, BEST_KILLSTREAK, COINS_EARNED, COINS_SPENT, CRATES_OPENED, KEYS_BOUGHT,
+#   DAILY_CLAIMS, PLAY_MINUTES, AFK_MINUTES, BOUNTIES_PLACED, BOUNTIES_CLAIMED, PAYMENTS_SENT, TRADES_COMPLETED,
+#   MISSIONS_COMPLETED, KITS_CLAIMED, SHOP_PURCHASES, CLANS_JOINED, PASS_TIER, ACHIEVEMENTS_UNLOCKED
+# BEST_KILLSTREAK/PASS_TIER missions complete when the value is REACHED during the mission period.
+# reward: same format as gameplay.yml daily rewards (coins, xp, key, items, ...)
+
+settings:
+  timezone: "UTC"          # when "a day" starts, e.g. America/New_York
+  week-start: MONDAY
+  daily-count: 3
+  weekly-count: 3
+
+daily:
+  hunter:     { name: "<red>Hunter", description: "Eliminate 5 players", stat: KILLS, amount: 5, reward: { coins: 150, xp: 40 } }
+  streaker:   { name: "<gold>Streaker", description: "Reach a 3 killstreak", stat: BEST_KILLSTREAK, amount: 3, reward: { coins: 150, xp: 40 } }
+  big_spender: { name: "<yellow>Big Spender", description: "Spend 500 coins in shops", stat: COINS_SPENT, amount: 500, reward: { coins: 100, xp: 30 } }
+  crate_opener: { name: "<light_purple>Crate Opener", description: "Open 2 crates", stat: CRATES_OPENED, amount: 2, reward: { coins: 100, xp: 40 } }
+  veteran:    { name: "<aqua>Dedicated", description: "Play for 30 minutes", stat: PLAY_MINUTES, amount: 30, reward: { coins: 100, xp: 30 } }
+  kit_user:   { name: "<green>Kitted Out", description: "Claim a kit", stat: KITS_CLAIMED, amount: 1, reward: { coins: 50, xp: 20 } }
+  bounty_hunter: { name: "<red>Bounty Hunter", description: "Collect a bounty", stat: BOUNTIES_CLAIMED, amount: 1, reward: { coins: 300, xp: 60 } }
+
+weekly:
+  slayer:     { name: "<red>Slayer", description: "Eliminate 40 players", stat: KILLS, amount: 40, reward: { coins: 1000, xp: 250, key: common } }
+  marathon:   { name: "<aqua>Marathon", description: "Play for 5 hours", stat: PLAY_MINUTES, amount: 300, reward: { coins: 800, xp: 200 } }
+  trader:     { name: "<green>Trader", description: "Complete 3 trades", stat: TRADES_COMPLETED, amount: 3, reward: { coins: 500, xp: 150 } }
+  daily_devotion: { name: "<gold>Devoted", description: "Claim 5 daily rewards", stat: DAILY_CLAIMS, amount: 5, reward: { coins: 600, xp: 200 } }
+  crate_fan:  { name: "<light_purple>Crate Fan", description: "Open 10 crates", stat: CRATES_OPENED, amount: 10, reward: { coins: 700, xp: 200, key: common } }
+
+season:
+  season_kills:  { name: "<red>Season Warrior", description: "Eliminate 150 players this season", stat: KILLS, amount: 150, reward: { xp: 600 } }
+  season_streak: { name: "<gold>Unstoppable", description: "Reach a 10 killstreak", stat: BEST_KILLSTREAK, amount: 10, reward: { xp: 400 } }
+  season_crates: { name: "<light_purple>Crate Collector", description: "Open 25 crates", stat: CRATES_OPENED, amount: 25, reward: { xp: 400 } }
+  season_play:   { name: "<aqua>Season Regular", description: "Play for 20 hours", stat: PLAY_MINUTES, amount: 1200, reward: { xp: 500 } }
+  season_missions: { name: "<green>Mission Master", description: "Complete 30 missions", stat: MISSIONS_COMPLETED, amount: 30, reward: { xp: 500 } }

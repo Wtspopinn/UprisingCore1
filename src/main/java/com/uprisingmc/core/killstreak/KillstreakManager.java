@@ -47,6 +47,7 @@ public class KillstreakManager implements Listener {
             victimData.resetKillstreak();
             plugin.getPlayerDataManager().markDirty(victimUUID);
         }
+        if (plugin.getProgressManager() != null) plugin.getProgressManager().add(victimUUID, com.uprisingmc.core.features.Stat.DEATHS, 1);
 
         if (killer == null || killer == victim) return;
 
@@ -79,7 +80,7 @@ public class KillstreakManager implements Listener {
         if (!isAbuse) {
             double coinReward = cfg.getDouble("coin-per-kill", 5);
 
-            plugin.getEconomyManager().deposit(killerUUID, coinReward);
+            plugin.getEconomyManager().deposit(killerUUID, coinReward, com.uprisingmc.core.features.TxType.KILL_REWARD, "Killed " + victim.getName());
 
             if (oldStreak >= cfg.getInt("announce-end-streak-threshold", 5)) {
                 MessageUtil.broadcast(cfg.getString("ended-streak-broadcast",
@@ -101,6 +102,11 @@ public class KillstreakManager implements Listener {
                 killerData.addKill();
                 killerData.incrementKillstreak();
                 plugin.getPlayerDataManager().markDirty(killerUUID);
+            }
+
+            if (plugin.getProgressManager() != null) {
+                plugin.getProgressManager().add(killerUUID, com.uprisingmc.core.features.Stat.KILLS, 1);
+                plugin.getProgressManager().add(killerUUID, com.uprisingmc.core.features.Stat.BEST_KILLSTREAK, newStreak);
             }
 
             plugin.getEventManager().onPlayerKill(killer, victim);
@@ -268,7 +274,7 @@ public class KillstreakManager implements Listener {
 
             if (bonus > 0) {
                 plugin.getEconomyManager().deposit(
-                    player.getUniqueId(), bonus
+                    player.getUniqueId(), bonus, com.uprisingmc.core.features.TxType.KILLSTREAK_BONUS, streak + " killstreak"
                 );
 
                 MessageUtil.send(player,

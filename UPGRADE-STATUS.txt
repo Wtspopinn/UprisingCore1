@@ -22,3 +22,10 @@ Not yet verified:
 - Maven compilation and Paper runtime test; this environment does not currently have Maven or cached Paper dependencies. Run the GitHub Actions build before installing.
 
 IMPORTANT: Keep a backup of the working plugin JAR and the UprisingCore data folder before testing. Do not replace the live plugin until the GitHub Actions build succeeds and the new JAR has been tested on a backup/test server.
+
+
+Follow-up changes based on the latest test feedback (2026-12-06):
+- Added /ucafk and /uafk aliases so AFK can still be accessed if another server plugin takes the plain /afk command label. /afk remains registered.
+- AFK mode is now only marked active after the configured teleport succeeds; a failed teleport returns a clear error instead of leaving the player in a broken AFK state.
+- Reworked WeaponShop into a villager-merchant-style trade layout: choose an offer from the left, review the coin cost and item result, then click the result to complete the purchase. Purchases still use UprisingCore coins, not physical emeralds.
+- Build/runtime verification is still required through GitHub Actions and a test server; this environment did not have Maven available.

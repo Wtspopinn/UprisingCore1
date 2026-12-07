@@ -104,6 +104,9 @@ public class CombatManager implements Listener {
         return true;
     }
 
+    /** UUIDs currently tagged (copy; used by the action-bar countdown). */
+    public java.util.Set<UUID> getTaggedPlayers() { return new java.util.HashSet<>(combatTags.keySet()); }
+
     public long getRemainingSeconds(Player player) {
         Long expiry = combatTags.get(player.getUniqueId());
         if (expiry == null) return 0;

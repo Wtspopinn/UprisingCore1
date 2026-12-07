@@ -144,7 +144,7 @@ public class KitManager {
 
         // Deduct cost
         if (!kit.isFree() && !player.hasPermission("uprisingcore.kits.bypass.cost")) {
-            plugin.getEconomyManager().withdraw(player.getUniqueId(), kit.getPrice());
+            plugin.getEconomyManager().withdraw(player.getUniqueId(), kit.getPrice(), com.uprisingmc.core.features.TxType.KIT_PURCHASE, kit.getId());
         }
 
         // Give items
@@ -160,6 +160,7 @@ public class KitManager {
         }
 
         plugin.getPlayerDataManager().markDirty(player.getUniqueId());
+        if (plugin.getProgressManager() != null) plugin.getProgressManager().add(player.getUniqueId(), com.uprisingmc.core.features.Stat.KITS_CLAIMED, 1);
         return ClaimResult.SUCCESS;
     }
 

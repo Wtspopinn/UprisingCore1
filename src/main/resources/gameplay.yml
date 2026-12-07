@@ -1,0 +1,82 @@
+# UprisingCore - Player Gameplay Systems: general settings
+# =========================================================
+# Messages use MiniMessage. Reload with /uprisingcore reload.
+# Other gameplay files: crates.yml, missions.yml, achievements.yml, titles.yml, killeffects.yml, seasonpass.yml
+
+# --- /pay -----------------------------------------------------------------
+pay:
+  min: 1
+  max: 1000000
+  cooldown-seconds: 3
+  tax-percent: 0          # 0-90; the receiver gets amount minus tax
+  confirm-above: 10000    # amounts at or above this open a confirmation GUI
+
+# --- /bounty --------------------------------------------------------------
+bounty:
+  min: 100
+  max: 1000000
+  max-total: 5000000      # cap on the total bounty on one player
+  tax-percent: 0          # percentage of a placed bounty that is NOT added to the head
+  claim-cooldown-seconds: 300   # same killer + same victim cannot collect again inside this window
+  block-same-clan: true
+
+# --- /daily ---------------------------------------------------------------
+# A reward every cooldown-hours; claim again within streak-break-hours to keep the streak.
+# The calendar repeats after the highest day. Reward format: coins, xp (pass XP), key + key-amount, title,
+# kill-effect, vault-slots, items: [{material, amount, name}], commands, icon, label.
+daily:
+  cooldown-hours: 24
+  streak-break-hours: 48
+  rewards:
+    1: { coins: 100 }
+    2: { coins: 150 }
+    3: { coins: 200, xp: 25 }
+    4: { coins: 250 }
+    5: { coins: 300, key: common }
+    6: { coins: 400, xp: 50 }
+    7: { coins: 750, key: rare, xp: 100, label: "<gold>Weekly bonus!" }
+
+# --- /vault ---------------------------------------------------------------
+vaults:
+  rows: 6                  # 1-6 rows per vault
+  default-count: 1         # vaults everyone has
+  max: 10                  # highest vault number; permission uprisingcore.vault.<n> grants vaults up to n
+  blocked-materials: []    # e.g. [BEDROCK, BARRIER] cannot be stored
+
+# --- /trade ---------------------------------------------------------------
+trade:
+  max-distance: 20         # blocks between players to START a trade (0 = unlimited)
+  request-seconds: 60
+  confirm-delay-ms: 2500   # Confirm button works only this long after the confirmation screen appears
+  block-in-combat: true
+  cancel-on-damage: true
+  tax-percent: 0           # applied to coins received
+  blocked-materials: []    # items that cannot be traded
+  log: true                # write completed trades to the server log
+
+# --- /clan ----------------------------------------------------------------
+clans:
+  create-cost: 5000
+  max-members: 10
+  tag-min: 2
+  tag-max: 5
+  name-max: 20
+  invite-seconds: 60
+
+# --- Combat tag extras (the tag itself: combat.* in config.yml) -----------------------
+combat:
+  actionbar: true
+  untag-on-death: true
+  untag-killer-on-kill: false
+  block-command-teleport: true
+  block-vault: true
+  block-enderchest: true
+  blocked-commands: [tp, tpa, tpaccept, tpahere, home, homes, sethome, spawn, warp, warps, back, rtp, wild, afk, ucafk, uafk, kit, kits, vault, pv, playervault, trade, enderchest, echest, ec]
+
+# --- Coin transaction history ------------------------------------------------
+transactions:
+  max-entries: 300         # entries kept per player
+
+# --- Leaderboards -----------------------------------------------------------
+leaderboards:
+  refresh-seconds: 120

@@ -1,0 +1,54 @@
+# UprisingCore - Crates
+# =========================================================
+# Crates are blocks placed by admins:  look at a block and run  /crate set <crateId>   (/crate remove to undo).
+# Right-click with a key opens it, left-click previews prizes. Keys are physical items.
+#
+# Rarity names/colours are used in the preview, chat and announcements.
+# A reward's chance = its weight / total weight of the crate.
+#
+# Reward entry:
+#   rarity: COMMON | UNCOMMON | RARE | EPIC | LEGENDARY (any name defined under rarities:)
+#   weight: relative drop weight
+#   announce: true -> broadcast when someone wins it
+#   display: {material, name, lore}   (optional icon shown in preview/animation)
+#   reward:  see the reward format in gameplay.yml (coins, xp, key/key-amount, title, kill-effect, vault-slots,
+#            items: [{material, amount, name, lore, enchantments: {sharpness: 3}}], commands: ["give {player} ..."])
+
+settings:
+  animation: true
+  show-chances: true
+  block-in-combat: true
+  announce-rarities: [EPIC, LEGENDARY]
+
+rarities:
+  COMMON:    { name: "<white>[Common]",       color: "<white>" }
+  UNCOMMON:  { name: "<green>[Uncommon]",     color: "<green>" }
+  RARE:      { name: "<aqua>[Rare]",          color: "<aqua>" }
+  EPIC:      { name: "<light_purple>[Epic]",  color: "<light_purple>" }
+  LEGENDARY: { name: "<gold>[Legendary]",     color: "<gold>" }
+
+crates:
+  common:
+    name: "<white><bold>Common Crate"
+    key: { material: TRIPWIRE_HOOK, name: "<white>Common Crate Key", lore: ["<gray>Opens a <white>Common Crate<gray>."], glow: true }
+    shop: { enabled: true, price: 250 }     # sold in /shop -> Crate Keys (added automatically the first time)
+    rewards:
+      coins_small:  { rarity: COMMON,   weight: 40, display: { material: GOLD_NUGGET, name: "<gold>100 Coins" }, reward: { coins: 100 } }
+      coins_medium: { rarity: UNCOMMON, weight: 25, display: { material: GOLD_INGOT, name: "<gold>300 Coins" }, reward: { coins: 300 } }
+      steak:        { rarity: COMMON,   weight: 25, display: { material: COOKED_BEEF, name: "<yellow>Steak x16" }, reward: { items: [ { material: COOKED_BEEF, amount: 16 } ] } }
+      golden_apples: { rarity: UNCOMMON, weight: 15, display: { material: GOLDEN_APPLE, name: "<gold>Golden Apples x3" }, reward: { items: [ { material: GOLDEN_APPLE, amount: 3 } ] } }
+      iron_sword:   { rarity: RARE,     weight: 8, display: { material: IRON_SWORD, name: "<aqua>Sharp Iron Sword" }, reward: { items: [ { material: IRON_SWORD, name: "<aqua>Crate Blade", enchantments: { sharpness: 2 } } ] } }
+      rare_key:     { rarity: RARE,     weight: 5, display: { material: TRIPWIRE_HOOK, name: "<aqua>Rare Crate Key" }, reward: { key: rare } }
+      pass_xp:      { rarity: UNCOMMON, weight: 10, display: { material: EXPERIENCE_BOTTLE, name: "<green>150 Pass XP" }, reward: { xp: 150 } }
+  rare:
+    name: "<aqua><bold>Rare Crate"
+    key: { material: TRIPWIRE_HOOK, name: "<aqua>Rare Crate Key", lore: ["<gray>Opens a <aqua>Rare Crate<gray>."], glow: true }
+    shop: { enabled: true, price: 900 }
+    rewards:
+      coins:        { rarity: COMMON,    weight: 35, display: { material: GOLD_INGOT, name: "<gold>800 Coins" }, reward: { coins: 800 } }
+      diamonds:     { rarity: UNCOMMON,  weight: 25, display: { material: DIAMOND, name: "<aqua>Diamonds x8" }, reward: { items: [ { material: DIAMOND, amount: 8 } ] } }
+      diamond_sword: { rarity: RARE,     weight: 18, display: { material: DIAMOND_SWORD, name: "<aqua>Crate Diamond Sword" }, reward: { items: [ { material: DIAMOND_SWORD, name: "<aqua>Crate Diamond Sword", enchantments: { sharpness: 3, unbreaking: 2 } } ] } }
+      vault_slot:   { rarity: EPIC,      weight: 4,  announce: true, display: { material: CHEST, name: "<light_purple>Extra Vault" }, reward: { vault-slots: 1 } }
+      title_lucky:  { rarity: EPIC,      weight: 6,  display: { material: NAME_TAG, name: "<light_purple>Title: Lucky" }, reward: { title: lucky } }
+      effect_flames: { rarity: EPIC,     weight: 5,  display: { material: BLAZE_POWDER, name: "<light_purple>Kill Effect: Flames" }, reward: { kill-effect: flames } }
+      coins_jackpot: { rarity: LEGENDARY, weight: 1, announce: true, display: { material: GOLD_BLOCK, name: "<gold>JACKPOT: 10,000 Coins" }, reward: { coins: 10000 } }

@@ -1,0 +1,81 @@
+MODIFIED FILES (15)
+  src/main/java/com/uprisingmc/core/UprisingCore.java
+  src/main/java/com/uprisingmc/core/afk/AfkManager.java
+  src/main/java/com/uprisingmc/core/economy/EconomyManager.java
+  src/main/java/com/uprisingmc/core/events/CoreEvent.java
+  src/main/java/com/uprisingmc/core/events/KillEvent.java
+  src/main/java/com/uprisingmc/core/features/CoreFeatures.java
+  src/main/java/com/uprisingmc/core/killstreak/KillstreakManager.java
+  src/main/java/com/uprisingmc/core/kits/KitManager.java
+  src/main/java/com/uprisingmc/core/placeholders/UprisingPlaceholders.java
+  src/main/java/com/uprisingmc/core/shop/ShopGUI.java
+  src/main/java/com/uprisingmc/core/shop/ShopItem.java
+  src/main/java/com/uprisingmc/core/shop/ShopManager.java
+  src/main/java/com/uprisingmc/core/staff/CombatManager.java
+  src/main/java/com/uprisingmc/core/weaponshop/WeaponShopGUI.java
+  src/main/resources/plugin.yml
+
+NEW FILES (57)
+  GAMEPLAY-SYSTEMS.md
+  src/main/java/com/uprisingmc/core/features/AchievementManager.java
+  src/main/java/com/uprisingmc/core/features/AchievementsGui.java
+  src/main/java/com/uprisingmc/core/features/AsyncIO.java
+  src/main/java/com/uprisingmc/core/features/BountyManager.java
+  src/main/java/com/uprisingmc/core/features/ClanManager.java
+  src/main/java/com/uprisingmc/core/features/CombatRestrictions.java
+  src/main/java/com/uprisingmc/core/features/Cosmetic.java
+  src/main/java/com/uprisingmc/core/features/CosmeticGui.java
+  src/main/java/com/uprisingmc/core/features/CosmeticProvider.java
+  src/main/java/com/uprisingmc/core/features/CrateAnimationGui.java
+  src/main/java/com/uprisingmc/core/features/CrateManager.java
+  src/main/java/com/uprisingmc/core/features/CratePreviewGui.java
+  src/main/java/com/uprisingmc/core/features/DailyGui.java
+  src/main/java/com/uprisingmc/core/features/DailyManager.java
+  src/main/java/com/uprisingmc/core/features/FeatureGui.java
+  src/main/java/com/uprisingmc/core/features/FeatureGuiListener.java
+  src/main/java/com/uprisingmc/core/features/FeatureStore.java
+  src/main/java/com/uprisingmc/core/features/GameplayConfig.java
+  src/main/java/com/uprisingmc/core/features/GameplayListener.java
+  src/main/java/com/uprisingmc/core/features/ItemParser.java
+  src/main/java/com/uprisingmc/core/features/KillEffectManager.java
+  src/main/java/com/uprisingmc/core/features/KillEffectsGui.java
+  src/main/java/com/uprisingmc/core/features/LeaderboardGui.java
+  src/main/java/com/uprisingmc/core/features/LeaderboardManager.java
+  src/main/java/com/uprisingmc/core/features/LedgerManager.java
+  src/main/java/com/uprisingmc/core/features/MissionManager.java
+  src/main/java/com/uprisingmc/core/features/MissionsGui.java
+  src/main/java/com/uprisingmc/core/features/Msg.java
+  src/main/java/com/uprisingmc/core/features/PassGui.java
+  src/main/java/com/uprisingmc/core/features/PassManager.java
+  src/main/java/com/uprisingmc/core/features/PayCommand.java
+  src/main/java/com/uprisingmc/core/features/PlayerFeatures.java
+  src/main/java/com/uprisingmc/core/features/ProfileGui.java
+  src/main/java/com/uprisingmc/core/features/ProfileManager.java
+  src/main/java/com/uprisingmc/core/features/ProgressManager.java
+  src/main/java/com/uprisingmc/core/features/Reward.java
+  src/main/java/com/uprisingmc/core/features/RewardService.java
+  src/main/java/com/uprisingmc/core/features/Stat.java
+  src/main/java/com/uprisingmc/core/features/TitleManager.java
+  src/main/java/com/uprisingmc/core/features/TitlesGui.java
+  src/main/java/com/uprisingmc/core/features/TradeGui.java
+  src/main/java/com/uprisingmc/core/features/TradeManager.java
+  src/main/java/com/uprisingmc/core/features/TradeSession.java
+  src/main/java/com/uprisingmc/core/features/TransactionsCommand.java
+  src/main/java/com/uprisingmc/core/features/TransactionsGui.java
+  src/main/java/com/uprisingmc/core/features/TxType.java
+  src/main/java/com/uprisingmc/core/features/VaultManager.java
+  src/main/java/com/uprisingmc/core/features/VaultMenuGui.java
+  src/main/resources/achievements.yml
+  src/main/resources/crates.yml
+  src/main/resources/gameplay.yml
+  src/main/resources/killeffects.yml
+  src/main/resources/missions.yml
+  src/main/resources/seasonpass.yml
+  src/main/resources/titles.yml
+  CHANGED-FILES.txt
+
+ADMIN UPDATE (ChatGPT implementation)
+- src/main/java/com/uprisingmc/core/staff/AdminManager.java (new): admin console, persistent warnings/notes, staff applications, broadcast, maintenance mode, audit log, chat filter, manual and daily plugin-data backups.
+- src/main/java/com/uprisingmc/core/UprisingCore.java: registers AdminManager after existing CoreFeatures so /ucadmin opens the expanded console; existing /report registration remains intact.
+- src/main/resources/plugin.yml: adds administration commands and permissions; removes duplicate uprisingcore.admin permission key.
+- ADMIN-UPDATE-STATUS.md: documents implemented admin features, commands, limitations, and verification status.

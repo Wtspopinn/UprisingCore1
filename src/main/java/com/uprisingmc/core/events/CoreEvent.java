@@ -126,7 +126,7 @@ public abstract class CoreEvent {
     // ==================== Coin Reward ====================
 
     protected void rewardCoins(Player player, double amount) {
-        plugin.getEconomyManager().deposit(player.getUniqueId(), amount);
+        plugin.getEconomyManager().deposit(player.getUniqueId(), amount, com.uprisingmc.core.features.TxType.EVENT_REWARD, "Event win");
         MessageUtil.send(player, "<gold>🎁 You received <yellow>"
             + plugin.getEconomyManager().format(amount) + " <gold>for winning the event!");
     }

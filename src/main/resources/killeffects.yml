@@ -1,0 +1,62 @@
+# UprisingCore - Kill Effects
+# =========================================================
+# Played at the victim's location when the owner kills a player.
+# type: PARTICLE (default) | LIGHTNING (harmless visual) | FIREWORK (harmless burst)
+# PARTICLE: particle (Bukkit Particle name for 1.20.4), count, spread, speed.  sound: optional Bukkit Sound name.
+# FIREWORK: colors: ["r,g,b", ...]
+# Unlock rules are the same as titles.yml (default / granted / permission / price).
+
+effects:
+  flames:
+    display: "<gold>Flames"
+    description: "A burst of fire."
+    icon: BLAZE_POWDER
+    type: PARTICLE
+    particle: FLAME
+    count: 40
+    spread: 0.4
+    sound: ENTITY_BLAZE_SHOOT
+    price: 3000
+  hearts:
+    display: "<red>Hearts"
+    description: "Spread the love."
+    icon: RED_DYE
+    type: PARTICLE
+    particle: HEART
+    count: 15
+    spread: 0.6
+    price: 2000
+  soul:
+    display: "<aqua>Soul Release"
+    description: "The soul departs."
+    icon: SOUL_LANTERN
+    type: PARTICLE
+    particle: SOUL
+    count: 25
+    spread: 0.5
+    sound: PARTICLE_SOUL_ESCAPE
+    price: 4000
+  blood:
+    display: "<dark_red>Blood Splash"
+    description: "Red block shards."
+    icon: REDSTONE
+    type: PARTICLE
+    particle: BLOCK_CRACK
+    count: 50
+    spread: 0.4
+    price: 3500
+  firework:
+    display: "<yellow>Celebration"
+    description: "A festive firework."
+    icon: FIREWORK_ROCKET
+    type: FIREWORK
+    colors: ["255,0,0", "0,200,0"]
+    price: 5000
+  lightning:
+    display: "<white>Thunder Strike"
+    description: "A (harmless) lightning strike."
+    icon: LIGHTNING_ROD
+    type: LIGHTNING
+    sound: ENTITY_LIGHTNING_BOLT_THUNDER
+    volume: 0.6
+    hint: "Unlock by earning the Executioner achievement"

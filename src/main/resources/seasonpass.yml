@@ -1,0 +1,135 @@
+# UprisingCore - Seasonal Pass
+# =========================================================
+# XP -> tiers. Each tier has a FREE reward and an optional PREMIUM reward (premium needs the permission below).
+#
+# ENDER CHEST: Ender Chest access is ONLY unlocked by the pass. A player can open Ender Chests once they reach
+# enderchest.required-tier. Change it here or in-game with  /pass admin ectier <tier>.
+# UprisingCore registers NO /enderchest command and blocks other plugins' enderchest commands (blocked-commands).
+#
+# SEASONS: XP is earned only between season.start and season.end (blank = always). Changing season.id starts a new season:
+# each player's XP/claims reset the next time they are seen (their best tier is remembered for keep-across-seasons).
+# Reward format: see gameplay.yml (coins, xp, key, items, title, kill-effect, vault-slots, commands, icon, label).
+
+enabled: true
+season:
+  id: "season-1"
+  name: "<gold>Season 1: Uprising"
+  start: ""                # yyyy-mm-dd
+  end: ""                  # yyyy-mm-dd
+  timezone: "UTC"
+
+max-tier: 30
+xp-per-tier: 500           # XP for tier 1
+xp-increase-per-tier: 25   # each further tier needs this much more than the previous
+premium-permission: "uprisingcore.pass.premium"
+premium-xp-bonus-percent: 10
+
+enderchest:
+  required-tier: 10              # <-- admin-configurable tier that unlocks Ender Chests
+  keep-across-seasons: true      # best tier ever reached still counts after the season changes
+  block-commands: true
+  blocked-commands: [enderchest, echest, ec, endersee, enderchests, openenderchest]
+
+# XP gained per unit of each stat (see missions.yml for stat names). Decimals allowed.
+xp-sources:
+  KILLS: 20
+  BOUNTIES_CLAIMED: 40
+  CRATES_OPENED: 15
+  DAILY_CLAIMS: 50
+  PLAY_MINUTES: 1
+  MISSIONS_COMPLETED: 30
+  TRADES_COMPLETED: 10
+  KITS_CLAIMED: 5
+  ACHIEVEMENTS_UNLOCKED: 50
+
+tiers:
+  1:
+    free: { coins: 125 }
+    premium: { coins: 250 }
+  2:
+    free: { coins: 150 }
+    premium: { coins: 300 }
+  3:
+    free: { coins: 175 }
+    premium: { coins: 350, kill-effect: hearts }
+  4:
+    free: { coins: 200 }
+    premium: { coins: 400 }
+  5:
+    free: { key: common, coins: 225 }
+    premium: { coins: 450, key: rare }
+  6:
+    free: { coins: 250, vault-slots: 1 }
+    premium: { coins: 500 }
+  7:
+    free: { coins: 275 }
+    premium: { coins: 550 }
+  8:
+    free: { coins: 300 }
+    premium: { coins: 600 }
+  9:
+    free: { coins: 325 }
+    premium: { coins: 650 }
+  10:
+    free: { key: common, coins: 350, label: "<light_purple>Ender Chest access unlocks here" }
+    premium: { coins: 700, key: rare }
+  11:
+    free: { coins: 375 }
+    premium: { coins: 750 }
+  12:
+    free: { coins: 400 }
+    premium: { coins: 800 }
+  13:
+    free: { coins: 425 }
+    premium: { coins: 850 }
+  14:
+    free: { coins: 450 }
+    premium: { coins: 900 }
+  15:
+    free: { key: common, coins: 475 }
+    premium: { coins: 950, key: rare, title: merchant }
+  16:
+    free: { coins: 500 }
+    premium: { coins: 1000 }
+  17:
+    free: { coins: 525 }
+    premium: { coins: 1050 }
+  18:
+    free: { coins: 550 }
+    premium: { coins: 1100 }
+  19:
+    free: { coins: 575 }
+    premium: { coins: 1150 }
+  20:
+    free: { key: common, coins: 600 }
+    premium: { coins: 1200, key: rare, vault-slots: 1 }
+  21:
+    free: { coins: 625 }
+    premium: { coins: 1250 }
+  22:
+    free: { coins: 650 }
+    premium: { coins: 1300 }
+  23:
+    free: { coins: 675 }
+    premium: { coins: 1350 }
+  24:
+    free: { coins: 700 }
+    premium: { coins: 1400 }
+  25:
+    free: { key: common, coins: 725 }
+    premium: { coins: 1450, key: rare }
+  26:
+    free: { coins: 750 }
+    premium: { coins: 1500 }
+  27:
+    free: { coins: 775 }
+    premium: { coins: 1550 }
+  28:
+    free: { coins: 800 }
+    premium: { coins: 1600 }
+  29:
+    free: { coins: 825 }
+    premium: { coins: 1650 }
+  30:
+    free: { key: common, coins: 850, title: champion }
+    premium: { coins: 1700, key: rare, kill-effect: firework }

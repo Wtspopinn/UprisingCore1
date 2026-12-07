@@ -1,0 +1,19 @@
+# UprisingCore - Custom Titles
+# =========================================================
+# A player can use a title if ANY of these is true: default: true | it was granted (achievement/crate/pass/daily reward or
+# /titles give) | they have the `permission` node | they buy it (price > 0 coins).
+# display is MiniMessage. hint is shown on locked titles.
+# chat.enabled puts the selected title (and clan tag) in front of chat messages (leave false if you use a chat plugin and
+# use the placeholder %uprisingcore_title% there instead).
+
+chat:
+  enabled: false
+
+titles:
+  rookie:   { display: "<gray>[Rookie]", description: "Everyone starts here.", icon: NAME_TAG, default: true }
+  slayer:   { display: "<red>[Slayer]", description: "Awarded for 100 kills.", icon: DIAMOND_SWORD, hint: "Eliminate 100 players" }
+  lucky:    { display: "<green>[Lucky]", description: "Won from crates.", icon: EMERALD, hint: "Win it from a crate" }
+  champion: { display: "<gold><bold>[Champion]", description: "Reach tier 30 on the season pass.", icon: NETHER_STAR, hint: "Reach pass tier 30" }
+  merchant: { display: "<aqua>[Merchant]", description: "For the wealthy.", icon: GOLD_INGOT, price: 5000 }
+  vip:      { display: "<light_purple>[VIP]", description: "Server supporters.", icon: AMETHYST_SHARD, permission: "uprisingcore.title.vip", hint: "Supporter rank" }
+  festive:  { display: "<red>[<green>Festive<red>]", description: "Happy holidays!", icon: SNOWBALL, price: 2500 }
