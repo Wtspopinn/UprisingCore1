@@ -88,7 +88,7 @@ public final class AdminManager implements CommandExecutor, TabCompleter, Listen
         inv.setItem(19, item(Material.GOLD_INGOT, ChatColor.GOLD + "Server Analytics", ChatColor.GRAY + "Online: " + Bukkit.getOnlinePlayers().size(), ChatColor.GRAY + "Max players: " + Bukkit.getMaxPlayers(), ChatColor.GRAY + "TPS (1m): " + String.format(Locale.US, "%.2f", tps)));
         inv.setItem(20, item(Material.CHEST, ChatColor.GREEN + "Create Backup", ChatColor.GRAY + "Create a compressed plugin-data backup"));
         inv.setItem(21, item(Material.SHIELD, ChatColor.RED + "Punishment Tools", ChatColor.GRAY + "Use /ban, /tempban, /kick and /unban"));
-        inv.setItem(22, item(Material.FILTER, ChatColor.YELLOW + "Chat Filter", ChatColor.GRAY + "Toggle configurable blocked-word filter"));
+        inv.setItem(22, item(Material.HOPPER, ChatColor.YELLOW + "Chat Filter", ChatColor.GRAY + "Toggle configurable blocked-word filter"));
         inv.setItem(23, item(Material.COMMAND_BLOCK, ChatColor.DARK_AQUA + "Audit Log", ChatColor.GRAY + "View recent staff actions"));
         inv.setItem(24, item(Material.ENDER_CHEST, ChatColor.DARK_PURPLE + "Gameplay Administration", ChatColor.GRAY + "Crates: /crate", ChatColor.GRAY + "Pass: /pass admin", ChatColor.GRAY + "Missions: /missions"));
         inv.setItem(31, item(Material.BARRIER, ChatColor.RED + "Close", ChatColor.GRAY + "Close this menu"));
